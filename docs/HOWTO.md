@@ -901,9 +901,10 @@ there is no `/dev/dri`, and no Wayland compositor has a screen to use.
     scripts/rescue-test.py out/rescue/iso/manzolo-rescue-*.iso out/rescue/test
 
 starts it in QEMU in each way (3D, no 3D, safe on UEFI and on BIOS, text
-only, English, the test of the memory), with a partitioned disk, a RAID 1 and a volume group attached: the
-right desktop, the menu open, the tools answering, and at the end the disks
-identical byte for byte. It needs 3D on the PC, so the Action does not run it.
+only, English, the test of the memory), with a partitioned disk, a RAID 1 and
+a volume group attached: the right desktop, the menu open, the tools
+answering, and at the end the disks identical byte for byte. The Action runs
+all of it but the first: 3D is tried on the author's PC.
 
 ## Installing on a disk
 
@@ -1071,7 +1072,8 @@ were on `main` and on the author's disk while the last release was still
        make iso PROFILE=dms && make install-test PROFILE=dms
        make vhd PROFILE=dms BASE=debian && make vhd-test PROFILE=dms BASE=debian
 
-   and the last line again with `BASE=ubuntu` and `BASE=arch`.
+   and the last line again with `BASE=ubuntu` and `BASE=arch`. The rescue
+   ISO, with its test ("The rescue ISO").
 3. **A real PC.** The three disk files on the Ventoy disk: each written over
    the old one, then read back and compared (`cmp`). Started, and looked at:
    screen, network, sound, first questions, what is new. What was not tried
@@ -1082,9 +1084,9 @@ were on `main` and on the author's disk while the last release was still
        git push origin main
        git tag "v$(cat VERSION)" && git push origin "v$(cat VERSION)"
 
-5. **Wait for the Action** (`gh run watch`). Three profiles green, or no
-   release at all. Then look at it: three ISOs, three `.sha256`, three
-   packages.
+5. **Wait for the Action** (`gh run watch`). Three profiles and the rescue
+   ISO green, or no release at all. Then look at it: four ISOs, four
+   `.sha256`, three packages.
 
        gh release view "v$(cat VERSION)"
 

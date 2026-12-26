@@ -1,5 +1,6 @@
 # On a tag v<version>: build the live ISO of every profile, start each in QEMU,
-# install it and update what was installed (BIOS and UEFI); only if all three
+# install it and update what was installed (BIOS and UEFI); build the rescue
+# ISO too, and start it on disks that must stay as they are. Only if all four
 # pass, the ISOs and the packages go to the GitHub release of the tag.
 # The ISO that people download is the one built here, from the public code.
 name: iso
@@ -63,8 +64,45 @@ jobs:
           compression-level: 0
           retention-days: 3
 
+  rescue:
+    runs-on: ubuntu-24.04  # as above
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: ISO
+        run: make rescue
+
+      - name: Start it in QEMU, every way but with 3D
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q qemu-system-x86 ovmf
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          scripts/rescue-test.py out/rescue/iso/*.iso out/rescue/test \
+            no-3d safe safe-bios text english memory memory-bios
+
+      - name: What was on the screen
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rescue-test
+          path: |
+            out/rescue/test/*.png
+            out/rescue/test/*.log
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rescue
+          path: |
+            out/rescue/iso/*.iso
+            out/rescue/iso/*.sha256
+          compression-level: 0
+          retention-days: 3
+
   release:
-    needs: iso
+    needs: [iso, rescue]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-26.04
     steps:
@@ -72,12 +110,13 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: files
+          pattern: '{shell,desktop,dms,rescue}'
           merge-multiple: true
       - name: All of them, or none
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(find files -name '*.iso' | wc -l)" = 3
+          test "$(find files -name '*.iso' | wc -l)" = 4
           test "$(find files -name '*.deb' | wc -l)" = 3
           (cd files && sha256sum -c ./*.sha256)
           gh release create "$GITHUB_REF_NAME" --title "Manzolo OS ${GITHUB_REF_NAME#v}" \

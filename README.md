@@ -6,7 +6,7 @@ the notes on how it is made, so that you can make your own.
 
 ![The desktop with the terminal](docs/screenshots/dms-terminal.png)
 
-A personal project, still on its way to 1.0. Now at **0.12.0**; until 0.11
+A personal project, still on its way to 1.0. Now at **0.12.1**; until 0.11
 it was called Manzolo Distro, and its packages still are.
 
 ## Try it
@@ -24,6 +24,14 @@ stand on Debian; Secure Boot must be off.
 | `dms` | niri with DankMaterialShell: the one in the picture | 1.9 GB | about 10 s |
 
 (In QEMU, from the start of the kernel to a usable session.)
+
+**For a PC that does not start** there is a fourth ISO, `manzolo-rescue`:
+the `dms` desktop with the tools to look at disks, copy them, enter an
+installed system, get files back. It leaves the disks alone until you choose,
+speaks Italian and English, and works without 3D, or with no desktop at all.
+[How it is made](docs/HOWTO.md#the-rescue-iso).
+
+![The menu of the rescue ISO](docs/screenshots/rescue.png)
 
 **Ubuntu and Arch** are for the `dms` profile, as a disk file for Ventoy
 that you build yourself; they are younger, and

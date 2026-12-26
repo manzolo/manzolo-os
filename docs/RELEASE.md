@@ -6,12 +6,23 @@ you can read in the repository is what is inside.
 | `manzolo-shell-*.iso` | text only, the smallest |
 | `manzolo-desktop-*.iso` | a light desktop (labwc + waybar) |
 | `manzolo-dms-*.iso` | niri + DankMaterialShell; needs working 3D graphics |
+| `manzolo-rescue-*.iso` | the desktop of `dms` with the tools for a PC that does not start; it is not to be installed |
 
 **How to use one.** Write it to a USB stick (`dd`, or any image writer), put
 it on a Ventoy disk, or burn a DVD. It boots on BIOS and UEFI PCs (Secure
 Boot off). Nothing is written to the disks of the PC: what you change lives
 in RAM and is gone at power off. The second boot entry copies the whole
 system to RAM, so the stick can be removed.
+
+**The rescue ISO: new.** For a PC that does not start, a disk that is dying,
+files deleted by mistake. A window has the tools by subject: enter an
+installed Linux, clone disks, partitions, health of the disks, ddrescue,
+TestDisk and PhotoRec, network shares, BitLocker, the password of a Windows
+account, memory and processor; Memtest86+ is in the boot menu. The disks are
+not mounted, assembled or used for swap until you choose to. It starts in
+Italian; English is the last entry of the boot menu, and a button in the
+window. If the PC has no 3D graphics a simpler desktop takes its place, and
+the boot menu has "safe graphics" and "text only".
 
 **Installing.** In the live system, the "Install to disk" icon (in the dock
 of `dms`, in the bar of `desktop`; `sudo distro-install` in a terminal, and
@@ -22,6 +33,10 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 **Keep the stick.** If an installed system does not start any more, start
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
+
+**New since 0.12.0.** The rescue ISO. In the other three nothing of ours
+has changed: they carry the packages of today, with Manzolo Notepad 0.23.0
+in the graphical ones.
 
 **New since 0.9.0.** The name: Manzolo Distro is now Manzolo OS, written with
 its version when it starts, in the boot menu and in the login window (the
@@ -35,9 +50,10 @@ first start.
 black while the system starts, until the first window: the boot screen with
 the name is not seen there (at power off it is). In a virtual machine it is.
 The disk files of the three bases were started on that PC; the ISOs of this
-release only in virtual machines.
+release only in virtual machines, but for the rescue ISO: one built the same
+day was started on that PC. Its Wi-Fi has not been tried.
 
-**Already installed 0.8.0 or 0.9.0?** Nothing to install again: get the package of
+**Already installed 0.8.0, 0.9.0 or 0.12.0?** Nothing to install again: get the package of
 your profile once (`shell`, `desktop` or `dms`), then `apt upgrade` does it.
 
     sudo apt update && sudo apt install manzolo-distro-desktop
