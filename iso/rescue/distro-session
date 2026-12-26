@@ -42,12 +42,24 @@ export WLR_RENDERER=pixman DISTRO_SAFE=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 X
 set -a
 [ -r /usr/lib/environment.d/60-distro.conf ] && . /usr/lib/environment.d/60-distro.conf
 set +a
-dri 'card*' && exec labwc -C /etc/distro/labwc
+# The words of the right click, in the language of now.
+folder="$XDG_RUNTIME_DIR/labwc-rescue"
+mkdir -p "$folder"
+cp /etc/distro/labwc/* "$folder/"
+case "${LANG:-}" in
+    it*) set -- Soccorso Terminale File Editor Browser Riavvia Spegni ;;
+    *) set -- Rescue Terminal Files Editor Browser Restart "Power off" ;;
+esac
+sed -i -e "s/@RESCUE@/$1/" -e "s/@TERMINAL@/$2/" -e "s/@FILES@/$3/" -e "s/@EDITOR@/$4/" -e "s/@BROWSER@/$5/" \
+    -e "s/@REBOOT@/$6/" -e "s/@POWEROFF@/$7/" "$folder/menu.xml"
+dri 'card*' && exec labwc -C "$folder"
 
 say "no screen of the kernel (/dev/dri): labwc inside Xorg"
+# what an Xorg of before left there would look like this one, ready
+sudo rm -f /tmp/.X0-lock /tmp/.X11-unix/X0
 # as root, for the frame buffer; no network, and nobody else is on this PC
 # shellcheck disable=SC2024  # the log is the user's
 sudo Xorg :0 "vt${XDG_VTNR:-1}" -keeptty -nolisten tcp -ac -s 0 -dpms >"$XDG_RUNTIME_DIR/xorg.log" 2>&1 &
 for _ in $(seq 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.25; done
-DISPLAY=:0 WLR_BACKENDS=x11 labwc -C /etc/distro/labwc
+DISPLAY=:0 WLR_BACKENDS=x11 labwc -C "$folder"
 sudo pkill -x Xorg

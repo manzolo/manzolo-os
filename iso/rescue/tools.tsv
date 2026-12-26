@@ -1,23 +1,24 @@
-# The menu of the rescue ISO (distro-rescue), one row per entry, in order.
-#   id  section  how  English  Italian  command
+# The menu of the rescue ISO, one row per entry, in order: the window
+# (distro-rescue-gtk.c) and the text menu (distro-rescue) both read it.
+#   id  section  how  icon  English  Italian  about it, English  Italian  command
 # how:  root   in the terminal, with sudo
 #       user   in the terminal, as the user (it asks for root by itself, or needs none)
 #       window a program with its own window, with sudo
 #       shell  a root shell, after the examples in hints/<id>.<language>
-mchroot	system	root	Enter an installed system (chroot)	Entra in un sistema installato (chroot)	mchroot
-manzolo-disk-clone	disks	root	Clone disks, real and virtual	Clona dischi, veri e virtuali	manzolo-disk-clone
-gparted	disks	window	Partitions (GParted)	Partizioni (GParted)	gparted
-partitions	disks	shell	Partitions, in text (cfdisk)	Partizioni, in testo (cfdisk)	cfdisk
-smart	disks	root	Health of the disks (SMART)	Salute dei dischi (SMART)	distro-rescue --smart
-ddrescue	disks	shell	Copy a failing disk (ddrescue)	Copia un disco che muore (ddrescue)	ddrescue
-testdisk	files	root	Lost partitions (TestDisk)	Partizioni perse (TestDisk)	testdisk
-photorec	files	root	Deleted files (PhotoRec)	File cancellati (PhotoRec)	photorec
-share-manager	files	user	Network shares (SMB, NFS, SSH)	Condivisioni di rete (SMB, NFS, SSH)	share-manager ui
-ssh-manager	files	user	SSH connections	Connessioni SSH	ssh-manager
-bitlocker	windows	shell	Open a BitLocker disk (dislocker)	Apri un disco BitLocker (dislocker)	dislocker
-chntpw	windows	shell	Password of a Windows account (chntpw)	Password di un account Windows (chntpw)	chntpw
-vm-disk-manager	virtual	root	Disks of virtual machines	Dischi di macchine virtuali	vm-disk-manager
-usb-boot-test	virtual	root	Try a USB stick or an ISO in QEMU	Prova una chiavetta o una ISO in QEMU	usb-boot-test
-memory	computer	shell	Test memory and processor	Prova memoria e processore	memtester
-nmtui	computer	user	Network and Wi-Fi	Rete e Wi-Fi	nmtui
-manzolo-app	computer	user	Install other tools	Installa altri strumenti	manzolo-app
+mchroot	system	root	drive-harddisk-system-symbolic	Enter an installed system (chroot)	Entra in un sistema installato (chroot)	Repair a Linux from inside: GRUB, packages, passwords	Ripara un Linux da dentro: GRUB, pacchetti, password	mchroot
+manzolo-disk-clone	disks	root	edit-copy-symbolic	Clone disks, real and virtual	Clona dischi, veri e virtuali	Disk to disk, to an image, or back	Da disco a disco, verso un'immagine o al contrario	manzolo-disk-clone
+gparted	disks	window	drive-multidisk-symbolic	Partitions (GParted)	Partizioni (GParted)	See, resize, create and format	Guarda, ridimensiona, crea e formatta	gparted
+partitions	disks	shell	utilities-terminal-symbolic	Partitions, in text (cfdisk)	Partizioni, in testo (cfdisk)	For who prefers the keyboard	Per chi preferisce la tastiera	cfdisk
+smart	disks	root	object-select-symbolic	Health of the disks (SMART)	Salute dei dischi (SMART)	What each disk says of itself; it only reads	Cosa dice di sé ogni disco; legge soltanto	distro-rescue --smart
+ddrescue	disks	shell	dialog-warning-symbolic	Copy a failing disk (ddrescue)	Copia un disco che muore (ddrescue)	The good parts first, then the hard ones	Prima le parti buone, poi le difficili	ddrescue
+testdisk	files	root	edit-find-symbolic	Lost partitions (TestDisk)	Partizioni perse (TestDisk)	Finds partitions and boot sectors again	Ritrova partizioni e settori di avvio	testdisk
+photorec	files	root	image-x-generic-symbolic	Deleted files (PhotoRec)	File cancellati (PhotoRec)	Photos and documents, even from a formatted disk	Foto e documenti, anche da un disco formattato	photorec
+share-manager	files	user	folder-remote-symbolic	Network shares (SMB, NFS, SSH)	Condivisioni di rete (SMB, NFS, SSH)	Where to put the files you save	Dove mettere i file che salvi	share-manager ui
+ssh-manager	files	user	network-server-symbolic	SSH connections	Connessioni SSH	Your servers, in one list	I tuoi server, in un elenco	ssh-manager
+bitlocker	windows	shell	dialog-password-symbolic	Open a BitLocker disk (dislocker)	Apri un disco BitLocker (dislocker)	Read only, with the recovery key	In sola lettura, con la chiave di ripristino	dislocker
+chntpw	windows	shell	avatar-default-symbolic	Password of a Windows account (chntpw)	Password di un account Windows (chntpw)	Empties that of a local account	Svuota quella di un account locale	chntpw
+vm-disk-manager	virtual	root	computer-symbolic	Disks of virtual machines	Dischi di macchine virtuali	Resize, mount, convert, compress	Ridimensiona, monta, converti, comprimi	vm-disk-manager
+usb-boot-test	virtual	root	media-removable-symbolic	Try a USB stick or an ISO in QEMU	Prova una chiavetta o una ISO in QEMU	Does it start? Without restarting this PC	Parte? Senza riavviare questo PC	usb-boot-test
+memory	computer	shell	applications-engineering-symbolic	Test memory and processor	Prova memoria e processore	Under load, with the temperatures	Sotto sforzo, con le temperature	memtester
+nmtui	computer	user	network-wireless-symbolic	Network and Wi-Fi	Rete e Wi-Fi	Join a network from the terminal	Collegati a una rete dal terminale	nmtui
+manzolo-app	computer	user	system-software-install-symbolic	Install other tools	Installa altri strumenti	What is missing, from the author's collection	Quello che manca, dalla raccolta dell'autore	manzolo-app

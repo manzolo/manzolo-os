@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Right click on the desktop. The words: setup.sh. -->
+<!-- Right click on the desktop. The words: distro-session. -->
 <openbox_menu>
   <menu id="root-menu" label="">
     <item label="@RESCUE@"><action name="Execute" command="distro-rescue --window" /></item>

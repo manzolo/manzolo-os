@@ -4,16 +4,24 @@
 set -eu
 here=/tmp/rescue
 share=/usr/share/distro/rescue
-lang=$(sed -n 's/^LANG=\([a-z]*\).*/\1/p' /etc/locale.conf)
 
 # 1. The menu.
 mkdir -p "$share" /etc/distro/labwc
 cp -r "$here/tools.tsv" "$here/hints" "$share/"
 install -m 755 "$here/distro-rescue" /usr/local/bin/distro-rescue
+install -m 755 "$here/distro-language" /usr/local/sbin/distro-language
+cp "$here/distro-language.service" /etc/systemd/system/
+systemctl enable distro-language.service
+# the two languages it can speak, whichever the distro was made with
+for one in it_IT.UTF-8 en_US.UTF-8; do grep -q "^$one " /etc/locale.gen || echo "$one UTF-8" >> /etc/locale.gen; done
+locale-gen >/dev/null
+test -x /usr/local/bin/distro-rescue-gtk
 cp "$here/distro-rescue.svg" /usr/share/icons/hicolor/scalable/apps/
 # every program of the menu is there, and every shell has its examples
-grep -v '^#' "$share/tools.tsv" | while IFS="$(printf '\t')" read -r id _ how _ _ command; do
+grep -v '^#' "$share/tools.tsv" | while IFS="$(printf '\t')" read -r id _ how _ _ _ _ _ command; do
     PATH=$PATH:/usr/local/bin command -v "${command%% *}" >/dev/null || { echo "rescue: no $command" >&2; exit 1; }
+    icon=$(grep "^$id	" "$share/tools.tsv" | cut -f4)
+    [ -n "$(find /usr/share/icons/Adwaita -name "$icon.svg")" ] || { echo "rescue: no icon $icon" >&2; exit 1; }
     [ "$how" != shell ] || [ -s "$share/hints/$id.en" ] && { [ "$how" != shell ] || [ -s "$share/hints/$id.it" ]; } \
         || { echo "rescue: no examples for $id" >&2; exit 1; }
 done
@@ -34,13 +42,18 @@ entry() {    # file, name, Italian name, argument, icon
 entry distro-rescue "Rescue" "Soccorso" "" distro-rescue
 for id in mchroot manzolo-disk-clone vm-disk-manager usb-boot-test ssh-manager share-manager manzolo-app; do
     row=$(grep "^$id	" "$share/tools.tsv")
-    entry "distro-rescue-$id" "$id: $(echo "$row" | cut -f4)" "$id: $(echo "$row" | cut -f5)" "$id" distro-rescue
+    entry "distro-rescue-$id" "$id: $(echo "$row" | cut -f5)" "$id: $(echo "$row" | cut -f6)" "$id" distro-rescue
 done
 # GParted's own icon asks for a password nobody has set: ours starts it.
 entry gparted "GParted" "GParted" gparted gparted
 for f in /etc/skel/.local/state/dms/session.json /home/*/.local/state/dms/session.json; do
     pins=$(jq '.dockPins.dock |= ["distro-rescue", "gparted"] + .' "$f")
     printf '%s\n' "$pins" > "$f"
+done
+# The menu is there when the desktop is.
+for f in /etc/skel/.config/niri/config.kdl /home/*/.config/niri/config.kdl; do
+    printf '\n%s\n' 'spawn-at-startup "distro-rescue" "--window"' \
+        'window-rule {' '    match app-id="^distro-rescue$"' '    open-maximized true' '}' >> "$f"
 done
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 grep -q distro-rescue /usr/share/icons/hicolor/icon-theme.cache
@@ -49,11 +62,23 @@ grep -q distro-rescue /usr/share/icons/hicolor/icon-theme.cache
 mv /usr/local/bin/distro-session /usr/local/bin/distro-session-dms
 install -m 755 "$here/distro-session" /usr/local/bin/distro-session
 cp "$here"/labwc/* /etc/distro/labwc/
-if [ "$lang" = it ]; then set -- Soccorso Terminale File Editor Browser Riavvia Spegni
-else set -- Rescue Terminal Files Editor Browser Restart "Power off"; fi
-sed -i -e "s/@RESCUE@/$1/" -e "s/@TERMINAL@/$2/" -e "s/@FILES@/$3/" -e "s/@EDITOR@/$4/" -e "s/@BROWSER@/$5/" \
-    -e "s/@REBOOT@/$6/" -e "s/@POWEROFF@/$7/" /etc/distro/labwc/menu.xml
-! grep -q '@' /etc/distro/labwc/menu.xml
+
+# The menus of the tools (dialog, whiptail): without emoji on the console,
+# which has none to draw, and in the colours of the distro everywhere.
+sh "$here/test-console-dialog.sh"
+for name in dialog whiptail; do install -m 755 "$here/console-dialog" "/usr/local/bin/$name"; done
+cp "$here/dialogrc" /etc/dialogrc
+# What the tools print, too: the console draws a space, not a diamond, for
+# a character its font does not have (U+FFFD).
+font=/usr/share/consolefonts/Uni2-Fixed16.psf.gz
+zcat "$font" > /tmp/font.psf
+psfgettable /tmp/font.psf /tmp/font.txt
+sed -i -e 's/[[:space:]]U+fffd//I' -e 's/^\(0x020\t.*\)$/\1 U+fffd/' /tmp/font.txt
+psfaddtable /tmp/font.psf /tmp/font.txt /tmp/font.new
+psfgettable /tmp/font.new - | grep -iq '^0x020.*U+fffd' || { echo "rescue: the font of the console has not changed" >&2; exit 1; }
+gzip -9nc /tmp/font.new > "$font"
+setupcon --force --save-only
+rm -f /tmp/font.psf /tmp/font.txt /tmp/font.new
 
 # "Text only" in the boot menu (distro.text): the first console, which in the
 # other modes is the desktop's, logs in by itself and opens the menu.

@@ -48,6 +48,7 @@ if [ -n "${RESCUE:-}" ]; then
         it*) safe="grafica sicura, se lo schermo resta nero"; text="solo testo, senza grafica"; memory="Prova della memoria" ;;
         *) safe="safe graphics, if the screen stays black"; text="text only, no graphics"; memory="Memory test" ;;
     esac
+    english="distro.lang=en distro.keyboard=us"
     cp "$root/boot/memtest86+x64.bin" "$root/boot/memtest86+x64.efi" "$tree/live/"
     cat >> "$tree/boot/grub/grub.cfg" <<CFG
 menuentry "$DISTRO_NAME $VERSION ($safe)" {
@@ -63,6 +64,28 @@ menuentry "$DISTRO_NAME $VERSION ($text)" {
 menuentry "$memory (Memtest86+)" {
     if [ "\$grub_platform" = efi ]; then chainloader /live/memtest86+x64.efi
     else linux /live/memtest86+x64.bin; fi
+}
+# English, with the keyboard that goes with it; the window of the rescue
+# menu changes the language too, and leaves the keyboard as it is.
+submenu "English (US keyboard)" {
+    menuentry "$DISTRO_NAME $VERSION (live)" {
+        linux /live/vmlinuz boot=live $english console=ttyS0 console=tty0 quiet splash plymouth.ignore-serial-consoles
+        initrd /live/initrd.img
+    }
+    menuentry "$DISTRO_NAME $VERSION (live, in RAM: the medium can be removed)" {
+        linux /live/vmlinuz boot=live toram $english console=ttyS0 console=tty0 quiet splash plymouth.ignore-serial-consoles
+        initrd /live/initrd.img
+    }
+    menuentry "$DISTRO_NAME $VERSION (safe graphics, if the screen stays black)" {
+        insmod all_video
+        set gfxpayload=1024x768x32,1024x768,auto
+        linux /live/vmlinuz boot=live nomodeset distro.safe $english console=ttyS0 console=tty0 quiet
+        initrd /live/initrd.img
+    }
+    menuentry "$DISTRO_NAME $VERSION (text only, no graphics)" {
+        linux /live/vmlinuz boot=live nomodeset distro.text systemd.unit=multi-user.target $english console=ttyS0 console=tty0 quiet
+        initrd /live/initrd.img
+    }
 }
 CFG
 fi

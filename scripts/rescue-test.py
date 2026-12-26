@@ -12,6 +12,7 @@ Then one start for each MODE, all of them without one:
             the screen in the kernel: labwc inside Xorg)
   safe-bios the same on a BIOS
   memory, memory-bios  the test of the memory: its blue screen
+  english   the entry in English of the boot menu, no 3D
   text      the "text only" entry, on a BIOS: no desktop, the menu on the console
 Checks, each time: the right desktop with its menu open, no failed unit, the
 tools answer, nothing of the disks is mounted, assembled or used for swap;
@@ -32,7 +33,7 @@ import threading
 import time
 
 iso, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-modes = sys.argv[3:] or ["3d", "no-3d", "safe", "safe-bios", "text", "memory", "memory-bios"]
+modes = sys.argv[3:] or ["3d", "no-3d", "safe", "safe-bios", "text", "english", "memory", "memory-bios"]
 os.makedirs(out, exist_ok=True)
 work = tempfile.mkdtemp(prefix="rescue-test-", dir=out)
 DISKS = ["plain", "raid1", "raid2", "lvm"]
@@ -74,7 +75,7 @@ class Machine:
                 ["-vga", "std", "-display", "none"]
         qemu += ["-cdrom", iso, "-boot", "d", "-nic", "user,model=virtio-net-pci", "-no-reboot",
                  "-monitor", "unix:%s,server,nowait" % self.mon, "-serial", "stdio", "-device", "ahci,id=ahci2"]
-        self.first = mode == "make"
+        self.english = mode == "english"
         for n, disk in enumerate(DISKS):
             path = os.path.join(work, disk + ".img")
             qemu += ["-drive", "file=%s,format=raw,if=none,id=d%d" % (path, n),
@@ -105,6 +106,9 @@ class Machine:
         for _ in range(ups):
             self.hmp("sendkey up", 0.4)
         self.hmp("sendkey ret")
+        if self.english:    # the first entry of the submenu
+            time.sleep(1.5)
+            self.hmp("sendkey ret")
 
     def wait(self, marker, timeout):
         start, end = len(self.seen), time.time() + timeout
@@ -152,10 +156,12 @@ echo "@@ made=$(sudo blkid -o value -s TYPE $(d raid1) $(d lvm) | tr '\n' ' ')"
 
 LOOK = r"""
 export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0
+menus() { echo $(( $(pgrep -fc '[w]hiptail --title') + $(pgrep -fc '^distro-rescue-gt[k]') )); }
+words() { for p in $(pgrep -f '^distro-rescue-gt[k]') $(pgrep -f '[w]hiptail --title'); do tr '\0' '\n' < /proc/$p/environ | sed -n 's/^LANG=//p'; break; done; }
 for _ in $(seq 60); do [ -e /tmp/desktop-ready ] && break; pgrep -x whiptail >/dev/null && break; sleep 1; done
 sleep 12
 echo "@@ desktop=$(for d in niri labwc; do pgrep -x $d >/dev/null && echo $d; done | tr '\n' ' ')$(pgrep -x Xorg >/dev/null && echo 'in Xorg ')"
-echo "@@ menu=$(pgrep -fc '[w]hiptail --title')"
+echo "@@ menu=$(menus)"
 echo "@@ state=$(systemctl is-system-running) $(systemctl --failed --plain --no-legend | cut -d' ' -f1 | tr '\n' ' ')"
 echo "@@ user=$(systemctl --user --failed --plain --no-legend | cut -d' ' -f1 | tr '\n' ' ')"
 disks=$(for s in plain raid1 raid2 lvm; do readlink -f /dev/disk/by-id/ata-*_$s; done)
@@ -174,8 +180,8 @@ if grep -qw distro.text /proc/cmdline; then
     :
 elif pgrep -x niri >/dev/null; then
     export XDG_RUNTIME_DIR=/run/user/$(id -u); export NIRI_SOCKET=$(ls $XDG_RUNTIME_DIR/niri.*.sock | head -n 1)
-    niri msg action spawn -- distro-rescue --window; sleep 6
-    echo "@@ menu=$(pgrep -fc '[w]hiptail --title')"
+    sleep 1
+    echo "@@ menu=$(menus)"
     niri msg action screenshot-screen --path /tmp/pic/menu.png; sleep 2
     niri msg action spawn -- distro-rescue --window gparted; sleep 9
     niri msg action screenshot-screen --path /tmp/pic/gparted.png; sleep 2
@@ -184,13 +190,31 @@ else
     (distro-rescue --window gparted >/dev/null 2>&1 &) ; sleep 9
 fi
 echo "@@ gparted=$(pgrep -c gpartedbin)"
+echo "@@ keyboard=$XKB_DEFAULT_LAYOUT $(sed -n 's/^XKBLAYOUT=//p' /etc/default/keyboard)"
+echo "@@ speaks=$(words)"
 echo "@@ ram=$(free -m | awk '/^Mem/{print $3 " MB used of " $2}')"
+if pgrep -x niri >/dev/null || pgrep -x Xorg >/dev/null; then    # the other language, and the desktop again
+    for lang in en it en; do
+        old=$(pgrep -x niri || pgrep -x labwc)
+        sudo distro-language $lang
+        for _ in $(seq 40); do sleep 1; new=$(pgrep -x niri || pgrep -x labwc); [ -n "$new" ] && [ "$new" != "$old" ] && [ -n "$(words)" ] && break; done
+        sleep 3
+        again="$again$(words) $(for d in niri labwc; do pgrep -xc $d; done | tr '\n' ' ')$(menus) $(systemctl --failed --plain --no-legend | cut -d' ' -f1 | tr '\n' ' ')"
+        [ -n "$(words)" ] || { sudo journalctl -b --no-pager -o short-monotonic -u greetd -u distro-language-restart -t distro-session | tail -n 40; cat $XDG_RUNTIME_DIR/xorg.log | tail -n 20; break; }
+    done
+    sleep 3
+    echo "@@ again=$again"
+    if pgrep -x niri >/dev/null; then
+        export NIRI_SOCKET=$(ls -t $XDG_RUNTIME_DIR/niri.*.sock | head -n 1)
+        niri msg action screenshot-screen --path /tmp/pic/english.png; sleep 2
+    fi
+fi
 cd /tmp/pic && sudo sh -c 'tar c . > /dev/disk/by-id/virtio-result'; sync
 """
 
 
 def memory(mode, before):
-    m = Machine(mode, "", bios=mode.endswith("bios"), menu_ups=0)
+    m = Machine(mode, "", bios=mode.endswith("bios"), menu_ups=1)
     time.sleep(12)
     picture = m.dir + "/screen.ppm"
     m.hmp("screendump " + picture, 1)
@@ -208,8 +232,8 @@ def start(mode, before):
     try:
         if mode.startswith("memory"):
             return memory(mode, before)
-        m = Machine(mode, LOOK, bios=mode in ("safe-bios", "text"), gl=mode == "3d", menu_ups={"safe": 2, "safe-bios": 2, "text": 1}.get(mode))
-        got = m.run(200)
+        m = Machine(mode, LOOK, bios=mode in ("safe-bios", "text"), gl=mode == "3d", menu_ups={"safe": 3, "safe-bios": 3, "text": 2, "english": 0}.get(mode))
+        got = m.run(260)
         if mode != "3d":
             m.hmp("screendump %s/%s.png -f png" % (out, mode), 2)
         with open("%s/%s.log" % (out, mode), "wb") as f:
@@ -218,7 +242,7 @@ def start(mode, before):
             check(mode, False, "it starts", "no answer from its console: %s/%s.log" % (out, mode))
             os.kill(m.pid, 9)
             return
-        desktop = {"3d": "niri ", "no-3d": "labwc ", "text": ""}.get(mode, "labwc in Xorg ")
+        desktop = {"3d": "niri ", "no-3d": "labwc ", "english": "labwc ", "text": ""}.get(mode, "labwc in Xorg ")
         check(mode, got.get("desktop") == desktop, "the desktop is " + (desktop or "none"), got.get("desktop", ""))
         if mode.startswith("safe"):
             size = got.get("size", "").split()
@@ -230,6 +254,13 @@ def start(mode, before):
         check(mode, got.get("disks") == "4" and got.get("used") == "", "the disks are seen and not used",
               "%s disks, used: %s" % (got.get("disks"), got.get("used")))
         check(mode, got.get("smart") == "4", "the health of the disks", got.get("smart", ""))
+        english = mode == "english"
+        check(mode, got.get("speaks") == ("en_US.UTF-8" if english else "it_IT.UTF-8"), "the menu speaks " + ("English" if english else "Italian"),
+              got.get("speaks", ""))
+        check(mode, got.get("keyboard") == ("us us" if english else "it it"), "the keyboard of that language", got.get("keyboard", ""))
+        if mode in ("3d", "safe", "safe-bios"):
+            want = "".join(l + (" 1 0 1 " if mode == "3d" else " 0 1 1 ") for l in ("en_US.UTF-8", "it_IT.UTF-8", "en_US.UTF-8"))
+            check(mode, got.get("again") == want, "the desktop changes language, three times", got.get("again", ""))
         if mode != "text":
             check(mode, got.get("gparted") == "1", "GParted opens", got.get("gparted", ""))
         check(mode, m.off(), "it powers off")
@@ -247,7 +278,7 @@ try:
           mkdir tree; echo known > tree/file; truncate -s 100M p1; truncate -s 98M p2
           PATH=$PATH:/usr/sbin:/sbin; sfdisk -q plain.img < table; mke2fs -q -t ext4 -L INSTALLED -d tree p1; mkswap p2 2>/dev/null
           dd if=p1 of=plain.img bs=1M seek=1 conv=notrunc status=none; dd if=p2 of=plain.img bs=1M seek=101 conv=notrunc status=none""")
-    maker = Machine("make", MAKE, menu_ups=1)
+    maker = Machine("make", MAKE, menu_ups=2)
     made = maker.run(120)
     maker.off()
     with open(out + "/make.log", "wb") as f:

@@ -1,0 +1,41 @@
+#!/usr/bin/perl
+# dialog and whiptail (this is both, in /usr/local/bin): on the text console
+# the emoji of a menu are taken away, because its font has none and the
+# frames come out broken. In a window everything goes through as it is.
+use strict;
+use warnings;
+no warnings qw(qw);    # the commas of the colours
+use Encode qw(decode encode);
+my ($name) = $0 =~ m{([^/]+)$};
+if (($ENV{TERM} // '') eq 'linux') {
+    for (@ARGV) {
+        my $text = eval { decode('UTF-8', $_, Encode::FB_CROAK | Encode::LEAVE_SRC) } // next;
+        next if $text =~ m{^/} && -e $_;    # a file is called as it is called
+        $text =~ s/[\x{2705}\x{2713}\x{2714}]/+/g;
+        $text =~ s/[\x{274C}\x{2717}\x{2718}]/x/g;
+        $text =~ s/\x{26A0}\x{FE0F}?/!/g;
+        # "disk -> stick Virtual to Physical": the arrow between two of them goes too
+        my $emoji = qr/[\x{1F000}-\x{1FAFF}\x{2300}-\x{23FF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{2139}][\x{FE0F}\x{200D}\x{1F3FB}-\x{1F3FF}]*/;
+        $text =~ s/$emoji *\x{2192} *$emoji *//g;
+        $text =~ s/$emoji *//g;
+        $_ = encode('UTF-8', $text);
+    }
+}
+# whiptail has no file for its colours, as dialog has /etc/dialogrc: dark, with
+# the orange of the distro (brown, for a terminal).
+$ENV{NEWT_COLORS} //= join ' ', qw(
+    root=lightgray,black
+    window=lightgray,black
+    border=brown,black
+    title=yellow,black
+    shadow=black,black
+    textbox=lightgray,black
+    listbox=lightgray,black
+    actlistbox=white,brown
+    sellistbox=white,black
+    actsellistbox=white,brown
+    button=black,lightgray
+    actbutton=white,brown
+    compactbutton=lightgray,black
+);
+exec {"/usr/bin/$name"} $name, @ARGV or die "$name: $!\n";

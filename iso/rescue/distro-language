@@ -1,0 +1,48 @@
+#!/bin/sh
+# The language of the rescue ISO, Italian or English, and its keyboard.
+#   distro-language it|en [KEYBOARD]    and the desktop starts again, in it
+#   distro-language it|en [KEYBOARD] --later    from the next login
+#   distro-language --boot              what the boot menu says (distro.lang=, distro.keyboard=)
+# Run by root.
+set -eu
+fail() { echo "distro-language: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || fail "must be run as root. Run: sudo distro-language it|en"
+again=yes keyboard="" lang=${1:-}
+if [ "$lang" = --boot ]; then
+    again=no lang=""
+    # shellcheck disable=SC2013  # words, not lines
+    for word in $(cat /proc/cmdline); do
+        case $word in distro.lang=*) lang=${word#*=} ;; distro.keyboard=*) keyboard=${word#*=} ;; esac
+    done
+    [ -n "$lang" ] || exit 0
+else
+    [ $# -gt 0 ] && shift
+    for word in "$@"; do case $word in --later) again=no ;; *) keyboard=$word ;; esac; done
+fi
+case $lang in it) locale=it_IT.UTF-8 ;; en) locale=en_US.UTF-8 ;; *) fail "it or en" ;; esac
+echo "LANG=$locale" > /etc/locale.conf
+if [ -n "$keyboard" ]; then
+    awk -v want="$keyboard" '/^!/ { inside = ($2 == "layout") } inside && $1 == want { found = 1 } END { exit !found }' \
+        /usr/share/X11/xkb/rules/base.lst || fail "no keyboard \"$keyboard\""
+    sed -i "s/^XKBLAYOUT=.*/XKBLAYOUT=$keyboard/" /etc/default/keyboard
+    echo "export XKB_DEFAULT_LAYOUT=$keyboard" > /etc/profile.d/keyboard.sh
+    sed -i "s/^\([[:space:]]*layout[[:space:]]*\)\"[^\"]*\"/\1\"$keyboard\"/" /home/*/.config/niri/config.kdl
+    setupcon --force --save-only 2>/dev/null || true
+    [ "$again" = no ] || setupcon --force 2>/dev/null || true
+fi
+[ "$again" = yes ] || exit 0
+# The desktop starts again. Not from here: this runs inside what is to be
+# closed. /run/greetd.run says that the automatic login of this boot was done:
+# without it, it is done again.
+exec systemd-run --quiet --collect --unit=distro-language-restart sh -c '
+    user=$(id -nu 1000)
+    systemctl stop greetd.service
+    runuser -u "$user" -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user stop graphical-session.target niri.service
+    # every session greetd opened: inside Xorg it is not the active one of the seat
+    for session in $(loginctl list-sessions --no-legend | sed "s/^ *//; s/ .*//"); do
+        case $(loginctl show-session "$session" -p Service --value) in greetd*) loginctl terminate-session "$session" ;; esac
+    done
+    for _ in $(seq 20); do pgrep -x "niri|labwc|Xorg" >/dev/null || break; sleep 0.5; done
+    pkill -KILL -x "niri|labwc|Xorg"
+    rm -f /run/greetd.run
+    systemctl start greetd.service'

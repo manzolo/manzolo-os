@@ -9,21 +9,6 @@ share=${DISTRO_RESCUE_SHARE:-/usr/share/distro/rescue}
 case "${LANG:-}" in it*) lang=it ;; *) lang=en ;; esac
 say() { if [ "$lang" = it ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
 
-# The colours of the menu: dark, with the orange of the distro (brown, for a terminal).
-export NEWT_COLORS='root=lightgray,black
-window=lightgray,black
-border=brown,black
-title=yellow,black
-shadow=black,black
-textbox=lightgray,black
-listbox=lightgray,black
-actlistbox=white,brown
-sellistbox=white,black
-actsellistbox=white,brown
-button=black,lightgray
-actbutton=white,brown
-compactbutton=lightgray,black'
-
 section() {
     case $1 in
         system) say "Installed systems" "Sistemi installati" ;;
@@ -52,7 +37,7 @@ smart() {
 
 start() {    # ID
     local id how command
-    IFS=$'\t' read -r id _ how _ _ command < <(grep -P "^\Q$1\E\t" "$share/tools.tsv") \
+    IFS=$'\t' read -r id _ how _ _ _ _ _ command < <(grep -P "^\Q$1\E\t" "$share/tools.tsv") \
         || { echo "distro-rescue: no tool \"$1\"" >&2; return 1; }
     clear
     case $how in
@@ -76,7 +61,7 @@ menu() {
     while true; do
         local rows=()
         section_now=""
-        while IFS=$'\t' read -r id where how english italian _; do
+        while IFS=$'\t' read -r id where how _ english italian _; do
             case $id in ''|'#'*) continue ;; esac
             [ "$how" != window ] || [ -n "${WAYLAND_DISPLAY:-}" ] || continue    # no desktop, no windows
             if [ "$where" != "$section_now" ]; then
@@ -85,12 +70,20 @@ menu() {
             fi
             rows+=("$id" "   $(say "$english" "$italian")")
         done < "$share/tools.tsv"
+        rows+=(".language" "──" "language" "$(say "   Italiano" "   English")")
         choice=$(whiptail --title "$(say "Rescue" "Soccorso")" --notags --default-item "${last:-mchroot}" \
             --ok-button "$(say Open Apri)" --cancel-button "$(say Close Chiudi)" \
             --menu "$(say "The disks of this PC are not touched until you choose to." \
                 "I dischi di questo PC non si toccano finché non lo scegli tu.")" \
             24 70 15 "${rows[@]}" 3>&1 1>&2 2>&3) || return 0
-        case $choice in .*) continue ;; esac
+        case $choice in
+            .*) continue ;;
+            language) # another language here at once; for the rest, from the next login
+                if [ "$lang" = it ]; then lang=en; else lang=it; fi
+                sudo distro-language "$lang" --later
+                LANG=$(sed -n 's/^LANG=//p' /etc/locale.conf); export LANG
+                exec "$0" ;;
+        esac
         last=$choice
         start "$choice"
     done
@@ -102,6 +95,7 @@ case "${1:-}" in
     --window)
         shift
         if [ "${1:-}" ] && grep -qP "^\Q$1\E\t[^\t]*\twindow\t" "$share/tools.tsv"; then start "$1"
+        elif [ -z "${1:-}" ] && distro-rescue-gtk; then :
         elif [ -z "${DISTRO_SAFE:-}" ] && command -v ptyxis >/dev/null; then exec ptyxis --new-window -T "$(say Rescue Soccorso)" -x "$0 ${1:-}"
         else exec foot -W 100x30 "$0" "$@"; fi ;;
     '') menu ;;

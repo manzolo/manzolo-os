@@ -865,6 +865,19 @@ needed; those that want arguments open a root shell with examples and the
 list of the disks. A row of `tools.tsv` is an entry of the menu; the build
 stops if its program, or its examples, are missing.
 
+The menu is a window (`iso/rescue/gui/`, GTK 3 in C, built and tried in both
+languages by the build), or `whiptail` where there is no desktop.
+
+**Italian or English**: the last entry of the boot menu is English, with the
+US keyboard; in the window the two languages are at the top, and the other
+one starts the desktop again (`sudo distro-language en us` from a terminal,
+with any keyboard of xkb).
+
+**No emoji on the console**: its font has none, and draws a diamond. There
+`dialog` and `whiptail` are ours, in `/usr/local/bin`: they take the emoji
+away and go on with the real ones. For what is only printed, the font draws
+a space in the place of the diamond.
+
 **The disks of the PC stay as they are** until somebody chooses otherwise:
 nothing is mounted, no swap is used, no RAID is assembled, no LVM is
 activated. For the RAID a line `AUTO -all` in `mdadm.conf` was not enough:
@@ -888,7 +901,7 @@ there is no `/dev/dri`, and no Wayland compositor has a screen to use.
     scripts/rescue-test.py out/rescue/iso/manzolo-rescue-*.iso out/rescue/test
 
 starts it in QEMU in each way (3D, no 3D, safe on UEFI and on BIOS, text
-only), with a partitioned disk, a RAID 1 and a volume group attached: the
+only, English, the test of the memory), with a partitioned disk, a RAID 1 and a volume group attached: the
 right desktop, the menu open, the tools answering, and at the end the disks
 identical byte for byte. It needs 3D on the PC, so the Action does not run it.
 
