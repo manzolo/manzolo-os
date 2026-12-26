@@ -8,6 +8,8 @@ usb-boot-test
 manzolo-app
 ssh-manager
 share-manager
+# the look of their menus
+manzolo-dialog
 # what those only recommend, and is needed on a PC that has nothing else
 cryptsetup
 lvm2

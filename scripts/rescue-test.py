@@ -171,6 +171,7 @@ bad=""
 for t in mchroot manzolo-disk-clone vm-disk-manager usb-boot-test manzolo-app; do $t --version >/dev/null 2>&1 || bad="$bad $t"; done
 for t in ssh-manager share-manager; do $t list >/dev/null 2>&1 || $t --help >/dev/null 2>&1 || bad="$bad $t"; done
 for t in gparted testdisk photorec ddrescue smartctl chntpw dislocker memtester partclone.ntfs fsarchiver nmtui; do sudo sh -c "command -v $t" >/dev/null || bad="$bad $t"; done
+manzolo-dialog --functions | grep -q . || bad="$bad manzolo-dialog"
 echo "@@ tools=$bad"
 echo "@@ size=$(wlr-randr 2>/dev/null | sed -n 's/^ *\([0-9x]*\) px.*current.*/\1/p') $(sed -n 's/^[A-Z]:\([0-9]*x[0-9]*\).*/\1/p' /sys/class/graphics/fb0/modes)"
 echo "@@ asks=$(mchroot 2>&1 | tail -n 1)"
