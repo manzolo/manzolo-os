@@ -21,5 +21,5 @@ vm-disk-manager	virtual	root	computer-symbolic	Disks of virtual machines	Dischi 
 usb-boot-test	virtual	root	media-removable-symbolic	Try a USB stick or an ISO in QEMU	Prova una chiavetta o una ISO in QEMU	Does it start? Without restarting this PC	Parte? Senza riavviare questo PC	usb-boot-test
 memory	computer	shell	applications-engineering-symbolic	Test memory and processor	Prova memoria e processore	Under load, with the temperatures	Sotto sforzo, con le temperature	memtester
 nmtui	computer	user	network-wireless-symbolic	Network and Wi-Fi	Rete e Wi-Fi	Join a network from the terminal	Collegati a una rete dal terminale	nmtui
-vpn	computer	shell	network-vpn-symbolic	VPN (OpenVPN)	VPN (OpenVPN)	With the profile you already have	Con il profilo che hai già	openvpn
+vpn	computer	shell	network-vpn-symbolic	VPN with OpenVPN	VPN con OpenVPN	With the profile you already have	Con il profilo che hai già	openvpn
 manzolo-app	computer	user	system-software-install-symbolic	Install other tools	Installa altri strumenti	What is missing, from the author's collection	Quello che manca, dalla raccolta dell'autore	manzolo-app
