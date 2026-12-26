@@ -1,0 +1,8 @@
+# Inside Xorg (distro-session) the first size is 1024x768: that of the screen.
+if [ "${WLR_BACKENDS:-}" = x11 ]; then
+    size=$(sed -n 's/^[A-Z]:\([0-9]*x[0-9]*\).*/\1/p' /sys/class/graphics/fb0/modes | head -n 1)
+    [ -z "$size" ] || wlr-randr --output X11-1 --custom-mode "$size"
+fi
+swaybg -i /usr/share/backgrounds/distro/wallpaper.jpg -m fill >/dev/null 2>&1 &
+cut -d' ' -f1 /proc/uptime > /tmp/desktop-ready
+distro-rescue --window &

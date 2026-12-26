@@ -1,0 +1,98 @@
+#!/bin/sh
+# Runs in the image of the rescue ISO, after its packages: the menu, the
+# icons, the desktop without 3D, and what keeps the disks of the PC as they are.
+set -eu
+here=/tmp/rescue
+share=/usr/share/distro/rescue
+lang=$(sed -n 's/^LANG=\([a-z]*\).*/\1/p' /etc/locale.conf)
+
+# 1. The menu.
+mkdir -p "$share" /etc/distro/labwc
+cp -r "$here/tools.tsv" "$here/hints" "$share/"
+install -m 755 "$here/distro-rescue" /usr/local/bin/distro-rescue
+cp "$here/distro-rescue.svg" /usr/share/icons/hicolor/scalable/apps/
+# every program of the menu is there, and every shell has its examples
+grep -v '^#' "$share/tools.tsv" | while IFS="$(printf '\t')" read -r id _ how _ _ command; do
+    PATH=$PATH:/usr/local/bin command -v "${command%% *}" >/dev/null || { echo "rescue: no $command" >&2; exit 1; }
+    [ "$how" != shell ] || [ -s "$share/hints/$id.en" ] && { [ "$how" != shell ] || [ -s "$share/hints/$id.it" ]; } \
+        || { echo "rescue: no examples for $id" >&2; exit 1; }
+done
+
+# 2. Icons: the menu, and one for each of the author's tools. The program
+#    that copies the live system over a disk has no place here.
+rm -f /usr/share/applications/distro-install-gtk.desktop /usr/local/bin/distro-install-gtk \
+      /usr/local/bin/distro-install-launch /usr/local/sbin/distro-install /usr/share/icons/hicolor/scalable/apps/distro-install.svg
+(cd /usr/share/distro-install/original && find . -type f) | while read -r f; do
+    cat "/usr/share/distro-install/original/$f" > "/$f"    # in the file that is there: it is the user's
+done
+rm -rf /usr/share/distro-install
+entry() {    # file, name, Italian name, argument, icon
+    printf '%s\n' '[Desktop Entry]' 'Type=Application' "Name=$2" "Name[it]=$3" \
+        "Exec=/usr/local/bin/distro-rescue --window $4" "Icon=$5" 'Terminal=false' 'Categories=System;' \
+        > "/usr/share/applications/$1.desktop"
+}
+entry distro-rescue "Rescue" "Soccorso" "" distro-rescue
+for id in mchroot manzolo-disk-clone vm-disk-manager usb-boot-test ssh-manager share-manager manzolo-app; do
+    row=$(grep "^$id	" "$share/tools.tsv")
+    entry "distro-rescue-$id" "$id: $(echo "$row" | cut -f4)" "$id: $(echo "$row" | cut -f5)" "$id" distro-rescue
+done
+# GParted's own icon asks for a password nobody has set: ours starts it.
+entry gparted "GParted" "GParted" gparted gparted
+for f in /etc/skel/.local/state/dms/session.json /home/*/.local/state/dms/session.json; do
+    pins=$(jq '.dockPins.dock |= ["distro-rescue", "gparted"] + .' "$f")
+    printf '%s\n' "$pins" > "$f"
+done
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor
+grep -q distro-rescue /usr/share/icons/hicolor/icon-theme.cache
+
+# 3. The desktop that needs no 3D.
+mv /usr/local/bin/distro-session /usr/local/bin/distro-session-dms
+install -m 755 "$here/distro-session" /usr/local/bin/distro-session
+cp "$here"/labwc/* /etc/distro/labwc/
+if [ "$lang" = it ]; then set -- Soccorso Terminale File Editor Browser Riavvia Spegni
+else set -- Rescue Terminal Files Editor Browser Restart "Power off"; fi
+sed -i -e "s/@RESCUE@/$1/" -e "s/@TERMINAL@/$2/" -e "s/@FILES@/$3/" -e "s/@EDITOR@/$4/" -e "s/@BROWSER@/$5/" \
+    -e "s/@REBOOT@/$6/" -e "s/@POWEROFF@/$7/" /etc/distro/labwc/menu.xml
+! grep -q '@' /etc/distro/labwc/menu.xml
+
+# "Text only" in the boot menu (distro.text): the first console, which in the
+# other modes is the desktop's, logs in by itself and opens the menu.
+user=$(id -nu 1000)
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+printf '%s\n' '[Service]' 'ExecStart=' "ExecStart=-/sbin/agetty --autologin $user --noclear %I \$TERM" \
+    > /etc/systemd/system/getty@tty1.service.d/autologin.conf
+cat > /etc/profile.d/zz-distro-rescue.sh <<'PROFILE'
+if grep -qw distro.text /proc/cmdline && [ "$(tty)" = /dev/tty1 ]; then
+    distro-rescue
+    case "$LANG" in
+        it*) echo "Il menu: distro-rescue.  Riavviare: sudo reboot.  Spegnere: sudo poweroff." ;;
+        *) echo "The menu: distro-rescue.  Restart: sudo reboot.  Power off: sudo poweroff." ;;
+    esac
+fi
+PROFILE
+
+# 4. The disks of the PC stay as they are until somebody chooses otherwise.
+#    A RAID put together by itself starts to repair, that is to write; LVM is
+#    woken up by the tools that need it.
+printf '%s\n' '# rescue ISO: no array is assembled by itself (mdadm --assemble --scan does it)' 'AUTO -all' \
+    '# without a line that says ARRAY the initramfs gets a file of its own, and assembles them all' \
+    'ARRAY <ignore> UUID=00000000:00000000:00000000:00000000' > /etc/mdadm/mdadm.conf
+mkdir -p /etc/lvm
+printf '%s\n' '# rescue ISO: no volume group is activated by itself (vgchange -ay does it)' \
+    'global {' '    event_activation = 0' '}' 'activation {' '    auto_activation_volume_list = []' '}' > /etc/lvm/lvmlocal.conf
+for unit in smartmontools.service rpcbind.service rpcbind.socket nfs-blkmap.service mdmonitor.service lm-sensors.service \
+    fstrim.timer e2scrub_all.timer xfs_scrub_all.timer mdcheck_start.timer mdcheck_continue.timer mdmonitor-oneshot.timer; do
+    systemctl disable "$unit" >/dev/null 2>&1 || true
+done
+systemctl --global disable foot-server.socket foot-server.service >/dev/null 2>&1 || true
+# sudo is free here, for who has no password: so is what asks through polkit
+# (Commander opening a disk of the PC).
+cat > /etc/polkit-1/rules.d/50-distro-rescue.rules <<'RULE'
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("sudo") && subject.local && subject.active) { return polkit.Result.YES; }
+});
+RULE
+update-initramfs -u -k all
+mkdir /tmp/initrd && (cd /tmp/initrd && unmkinitramfs "$(ls /boot/initrd.img-* | tail -n 1)" . \
+    && grep -rq '^AUTO -all' --include=mdadm.conf .) || { echo "rescue: the initramfs would assemble the arrays" >&2; exit 1; }
+rm -rf /tmp/initrd

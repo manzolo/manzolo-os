@@ -1,0 +1,109 @@
+#!/bin/bash
+# The menu of the rescue ISO: the tools of tools.tsv by section, each started
+# the way it needs (with sudo, in a window, in a shell with its examples).
+#   distro-rescue              the menu
+#   distro-rescue ID           one tool, here
+#   distro-rescue --window [ID]  the same, in a terminal of its own (the icons)
+set -u
+share=${DISTRO_RESCUE_SHARE:-/usr/share/distro/rescue}
+case "${LANG:-}" in it*) lang=it ;; *) lang=en ;; esac
+say() { if [ "$lang" = it ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
+
+# The colours of the menu: dark, with the orange of the distro (brown, for a terminal).
+export NEWT_COLORS='root=lightgray,black
+window=lightgray,black
+border=brown,black
+title=yellow,black
+shadow=black,black
+textbox=lightgray,black
+listbox=lightgray,black
+actlistbox=white,brown
+sellistbox=white,black
+actsellistbox=white,brown
+button=black,lightgray
+actbutton=white,brown
+compactbutton=lightgray,black'
+
+section() {
+    case $1 in
+        system) say "Installed systems" "Sistemi installati" ;;
+        disks) say "Disks" "Dischi" ;;
+        files) say "Files and network shares" "File e condivisioni" ;;
+        windows) say "Windows" "Windows" ;;
+        virtual) say "Virtual machines and USB sticks" "Macchine virtuali e chiavette" ;;
+        computer) say "The computer" "Il computer" ;;
+    esac
+}
+
+pause() { printf '\n%s ' "$(say "Press Enter to go back." "Premi Invio per tornare.")"; read -r _; }
+
+# Read only: what each disk says of itself.
+smart() {
+    local disk
+    for disk in $(lsblk -dnpo NAME,TYPE | awk '$2 == "disk" && $1 !~ /zram|ram|loop|nbd/ {print $1}'); do
+        printf '\n\033[1m== %s  %s\033[0m\n' "$disk" "$(lsblk -dno SIZE,MODEL "$disk")"
+        smartctl -H -A "$disk" | grep -E 'result|Health|^ *(5|187|197|198|199) |Reallocated|Pending|Uncorrect|Percentage Used|Media and Data|Unavailable|lacks|Unknown USB|Temperature:' \
+            || say "It does not answer to SMART." "Non risponde a SMART."
+    done
+    echo
+    say "In full: sudo smartctl -a /dev/sdX" "Per intero: sudo smartctl -a /dev/sdX"
+    echo
+}
+
+start() {    # ID
+    local id how command
+    IFS=$'\t' read -r id _ how _ _ command < <(grep -P "^\Q$1\E\t" "$share/tools.tsv") \
+        || { echo "distro-rescue: no tool \"$1\"" >&2; return 1; }
+    clear
+    case $how in
+        root) sudo $command || pause ;;    # no quotes: the command and its arguments
+        user) $command || pause ;;
+        window) # root has another environment: it is told where the screen is
+            sudo env WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" \
+                GDK_BACKEND=wayland "$command" >/dev/null 2>&1 || pause ;;
+        shell)
+            cat "$share/hints/$id.$lang"
+            printf '\n'
+            lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL -e 7,253,254
+            printf '\n%s\n\n' "$(say "This is a root shell; \"exit\" goes back." "Questa è una shell di root; «exit» per tornare.")"
+            sudo -s ;;
+    esac
+    case $id in smart) pause ;; esac
+}
+
+menu() {
+    local choice section_now id where how english italian _
+    while true; do
+        local rows=()
+        section_now=""
+        while IFS=$'\t' read -r id where how english italian _; do
+            case $id in ''|'#'*) continue ;; esac
+            [ "$how" != window ] || [ -n "${WAYLAND_DISPLAY:-}" ] || continue    # no desktop, no windows
+            if [ "$where" != "$section_now" ]; then
+                section_now=$where
+                rows+=(".$where" "── $(section "$where")")
+            fi
+            rows+=("$id" "   $(say "$english" "$italian")")
+        done < "$share/tools.tsv"
+        choice=$(whiptail --title "$(say "Rescue" "Soccorso")" --notags --default-item "${last:-mchroot}" \
+            --ok-button "$(say Open Apri)" --cancel-button "$(say Close Chiudi)" \
+            --menu "$(say "The disks of this PC are not touched until you choose to." \
+                "I dischi di questo PC non si toccano finché non lo scegli tu.")" \
+            24 70 15 "${rows[@]}" 3>&1 1>&2 2>&3) || return 0
+        case $choice in .*) continue ;; esac
+        last=$choice
+        start "$choice"
+    done
+}
+
+case "${1:-}" in
+    --smart) smart ;;
+    --list) grep -v '^#' "$share/tools.tsv" ;;
+    --window)
+        shift
+        if [ "${1:-}" ] && grep -qP "^\Q$1\E\t[^\t]*\twindow\t" "$share/tools.tsv"; then start "$1"
+        elif [ -z "${DISTRO_SAFE:-}" ] && command -v ptyxis >/dev/null; then exec ptyxis --new-window -T "$(say Rescue Soccorso)" -x "$0 ${1:-}"
+        else exec foot -W 100x30 "$0" "$@"; fi ;;
+    '') menu ;;
+    *) start "$1" ;;
+esac

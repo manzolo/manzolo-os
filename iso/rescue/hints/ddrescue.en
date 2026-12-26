@@ -1,0 +1,5 @@
+Copy a failing disk to a file on ANOTHER disk, good parts first, then the hard ones.
+The map file lets it stop and go on: use the same one in both commands.
+
+  ddrescue -d -n  /dev/sdX /mnt/good/disk.img /mnt/good/disk.map
+  ddrescue -d -r3 /dev/sdX /mnt/good/disk.img /mnt/good/disk.map

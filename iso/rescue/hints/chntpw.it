@@ -1,0 +1,8 @@
+Svuota la password di un account Windows LOCALE (non Microsoft). Windows dev'essere stato
+spento, non ibernato. I file cifrati da quell'account (EFS) si perdono.
+
+  mkdir -p /mnt/windows && mount -t ntfs-3g /dev/sdXN /mnt/windows
+  cd /mnt/windows/Windows/System32/config && cp SAM SAM.prima
+  chntpw -l SAM                 gli account
+  chntpw -u "NOME" SAM          poi 1 (svuota la password), q, y
+  cd / && umount /mnt/windows

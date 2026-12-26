@@ -1,0 +1,8 @@
+Empty the password of a LOCAL Windows account (not of a Microsoft one). Windows must have been
+shut down, not hibernated. Files encrypted by that account (EFS) are lost.
+
+  mkdir -p /mnt/windows && mount -t ntfs-3g /dev/sdXN /mnt/windows
+  cd /mnt/windows/Windows/System32/config && cp SAM SAM.before
+  chntpw -l SAM                 the accounts
+  chntpw -u "NAME" SAM          then 1 (clear the password), q, y
+  cd / && umount /mnt/windows

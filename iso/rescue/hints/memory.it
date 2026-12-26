@@ -1,0 +1,6 @@
+La prova completa della memoria è nel menu che compare all'accensione: «Prova della memoria».
+Da qui, sulla parte libera:
+
+  memtester 1G 1                              un giro su 1 GB
+  stress-ng --cpu 0 --timeout 5m --metrics    il processore, 5 minuti
+  watch sensors                               le temperature, in un altro terminale

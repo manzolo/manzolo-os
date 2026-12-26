@@ -1,0 +1,5 @@
+See and change the partitions of a disk without a desktop. cfdisk writes only at "Write".
+
+  cfdisk /dev/sdX
+  mkfs.ext4 -L NAME /dev/sdXN       a new file system: ERASES the partition
+  e2fsck -f /dev/sdXN               check ext4 (not while it is mounted)

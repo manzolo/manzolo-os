@@ -39,6 +39,34 @@ menuentry "$DISTRO_NAME $VERSION (live, in RAM: the medium can be removed)" {
 }
 CFG
 
+# The rescue ISO: a desktop that asks nothing of the video card, for a screen
+# that stays black (nomodeset: the kernel keeps the picture the firmware, or
+# GRUB on a BIOS, has set), the same tools with no desktop at all, and the
+# test of the memory.
+if [ -n "${RESCUE:-}" ]; then
+    case "${DISTRO_LANG:-}" in
+        it*) safe="grafica sicura, se lo schermo resta nero"; text="solo testo, senza grafica"; memory="Prova della memoria" ;;
+        *) safe="safe graphics, if the screen stays black"; text="text only, no graphics"; memory="Memory test" ;;
+    esac
+    cp "$root/boot/memtest86+x64.bin" "$root/boot/memtest86+x64.efi" "$tree/live/"
+    cat >> "$tree/boot/grub/grub.cfg" <<CFG
+menuentry "$DISTRO_NAME $VERSION ($safe)" {
+    insmod all_video
+    set gfxpayload=1024x768x32,1024x768,auto
+    linux /live/vmlinuz boot=live nomodeset distro.safe console=ttyS0 console=tty0 quiet
+    initrd /live/initrd.img
+}
+menuentry "$DISTRO_NAME $VERSION ($text)" {
+    linux /live/vmlinuz boot=live nomodeset distro.text systemd.unit=multi-user.target console=ttyS0 console=tty0 quiet
+    initrd /live/initrd.img
+}
+menuentry "$memory (Memtest86+)" {
+    if [ "\$grub_platform" = efi ]; then chainloader /live/memtest86+x64.efi
+    else linux /live/memtest86+x64.bin; fi
+}
+CFG
+fi
+
 label=$(echo "$DISTRO_NAME" | tr -cd 'A-Za-z0-9' | cut -c1-24 | tr a-z A-Z)
 grub-mkrescue -o "/out/$ISO_NAME" "$tree" -- -volid "$label" >/dev/null 2>&1 \
     || { grub-mkrescue -o "/out/$ISO_NAME" "$tree" -- -volid "$label"; exit 1; }

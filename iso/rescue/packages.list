@@ -1,0 +1,81 @@
+# What the rescue ISO adds to the live system of the dms profile.
+
+# the author's own tools, from his repository
+manzolo-chroot
+manzolo-disk-clone
+vm-disk-manager
+usb-boot-test
+manzolo-app
+ssh-manager
+share-manager
+# what those only recommend, and is needed on a PC that has nothing else
+cryptsetup
+lvm2
+kpartx
+gdisk
+zerofree
+qemu-utils
+qemu-system-gui
+ovmf
+socat
+sshpass
+autossh
+sshfs
+nfs-common
+dialog
+
+# partitions and file systems, those of Windows and Mac included
+gparted
+e2fsprogs
+ntfs-3g
+dosfstools
+mtools
+exfatprogs
+btrfs-progs
+xfsprogs
+hfsprogs
+mdadm
+# a disk that is dying, files deleted, whole images
+gddrescue
+testdisk
+smartmontools
+nvme-cli
+hdparm
+partclone
+fsarchiver
+# Windows: the password of a local account, a disk closed by BitLocker
+chntpw
+dislocker
+# the computer itself
+memtest86+
+memtester
+stress-ng
+lm-sensors
+lshw
+inxi
+pciutils
+usbutils
+htop
+efibootmgr
+# the network
+nmap
+iputils-ping
+curl
+wget
+rsync
+openssh-client
+# the terminal
+ncdu
+less
+nano
+tmux
+
+# the desktop for a video card that niri cannot use: labwc draws without 3D
+labwc
+foot
+swaybg
+# and where the kernel has no screen for it (nomodeset), Xorg under it: 7 MB
+xserver-xorg-core
+xserver-xorg-video-fbdev
+xserver-xorg-input-libinput
+wlr-randr

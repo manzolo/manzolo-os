@@ -60,6 +60,7 @@ You are logged in on the serial console. `sudo poweroff` to leave.
     iso/                         the live ISO, and distro-install, which copies
                                  it to a disk
     iso/gui/                     its graphical face (GTK 3, C), with its test
+    iso/rescue/                  what the rescue ISO adds to that of dms
     scripts/install-test.sh      installs the ISO in QEMU and boots the disk
     docs/video/                  the installation filmed: the take and the cut
 
@@ -845,6 +846,51 @@ installs and updates each in QEMU, and only if all three pass attaches the
 ISOs, their `.sha256` and the packages to the release of the tag, with
 `docs/RELEASE.md` as its text. So the ISO people download is built from the
 public code, not on someone's PC. All the steps: "Publishing a version".
+
+## The rescue ISO
+
+    make rescue
+
+makes `out/rescue/iso/manzolo-rescue-<version>.iso`, 1.1 GB: the live ISO of
+`dms` with the tools for a PC that does not start. It is not a profile but a
+layer over that ISO (`iso/rescue/`), so what changes in `dms` is in it at the
+next build. The installer is left out: one icon less that erases a disk.
+
+`distro-rescue` is its menu, the life ring in the dock: the author's own
+tools (`mchroot`, `manzolo-disk-clone`, `vm-disk-manager`, `usb-boot-test`,
+`ssh-manager`, `share-manager`, `manzolo-app`), GParted, the health of the
+disks, ddrescue, TestDisk and PhotoRec, BitLocker, the password of a Windows
+account, the tests of the memory. It starts each with `sudo` where it is
+needed; those that want arguments open a root shell with examples and the
+list of the disks. A row of `tools.tsv` is an entry of the menu; the build
+stops if its program, or its examples, are missing.
+
+**The disks of the PC stay as they are** until somebody chooses otherwise:
+nothing is mounted, no swap is used, no RAID is assembled, no LVM is
+activated. For the RAID a line `AUTO -all` in `mdadm.conf` was not enough:
+with no line that says `ARRAY`, Debian puts in the initramfs a file of its
+own, and the array was up before the system. The line is there now, for an
+array to ignore, and the build looks into the initramfs.
+
+**When there is no picture.** niri wants a 3D driver, and does not end
+without one: it goes on with no screen, and the PC stays black. So the
+session (`iso/rescue/distro-session`) looks, and falls back by itself:
+
+| Entry of the boot menu | What draws |
+|---|---|
+| the first, and "in RAM" | niri; labwc, without 3D, if there is no 3D driver or niri has no screen |
+| safe graphics | the kernel does not touch the video card (`nomodeset`): labwc inside Xorg, on the frame buffer of the firmware |
+| text only | no desktop: the menu on the console |
+
+Xorg is there because Debian's kernel has no `simpledrm`: with `nomodeset`
+there is no `/dev/dri`, and no Wayland compositor has a screen to use.
+
+    scripts/rescue-test.py out/rescue/iso/manzolo-rescue-*.iso out/rescue/test
+
+starts it in QEMU in each way (3D, no 3D, safe on UEFI and on BIOS, text
+only), with a partitioned disk, a RAID 1 and a volume group attached: the
+right desktop, the menu open, the tools answering, and at the end the disks
+identical byte for byte. It needs 3D on the PC, so the Action does not run it.
 
 ## Installing on a disk
 

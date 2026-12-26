@@ -1,0 +1,5 @@
+Open a BitLocker partition, read only, with its 48-digit recovery key.
+
+  mkdir -p /mnt/key /mnt/windows
+  dislocker -r -V /dev/sdXN -p -- /mnt/key          (it asks for the key)
+  mount -o ro,loop /mnt/key/dislocker-file /mnt/windows

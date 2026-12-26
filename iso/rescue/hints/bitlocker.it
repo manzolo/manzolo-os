@@ -1,0 +1,5 @@
+Apri una partizione BitLocker, in sola lettura, con la chiave di ripristino di 48 cifre.
+
+  mkdir -p /mnt/chiave /mnt/windows
+  dislocker -r -V /dev/sdXN -p -- /mnt/chiave       (chiede la chiave)
+  mount -o ro,loop /mnt/chiave/dislocker-file /mnt/windows

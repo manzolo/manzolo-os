@@ -1,0 +1,5 @@
+Copia un disco che muore in un file su UN ALTRO disco: prima le parti buone, poi le difficili.
+Il file .map permette di fermarsi e riprendere: lo stesso nei due comandi.
+
+  ddrescue -d -n  /dev/sdX /mnt/buono/disco.img /mnt/buono/disco.map
+  ddrescue -d -r3 /dev/sdX /mnt/buono/disco.img /mnt/buono/disco.map

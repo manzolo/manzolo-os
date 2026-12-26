@@ -1,0 +1,5 @@
+Guarda e cambia le partizioni di un disco senza la grafica. cfdisk scrive solo con «Scrivi».
+
+  cfdisk /dev/sdX
+  mkfs.ext4 -L NOME /dev/sdXN       un file system nuovo: CANCELLA la partizione
+  e2fsck -f /dev/sdXN               controlla un ext4 (non mentre è montato)

@@ -1,0 +1,6 @@
+The full test of the memory is in the menu shown when the PC starts: "Memory test".
+From here, on the part that is free:
+
+  memtester 1G 1                              one pass on 1 GB
+  stress-ng --cpu 0 --timeout 5m --metrics    the processor, 5 minutes
+  watch sensors                               the temperatures, in another terminal

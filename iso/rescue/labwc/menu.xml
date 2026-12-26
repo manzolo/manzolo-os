@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Right click on the desktop. The words: setup.sh. -->
+<openbox_menu>
+  <menu id="root-menu" label="">
+    <item label="@RESCUE@"><action name="Execute" command="distro-rescue --window" /></item>
+    <item label="GParted"><action name="Execute" command="distro-rescue --window gparted" /></item>
+    <separator />
+    <item label="@TERMINAL@"><action name="Execute" command="foot" /></item>
+    <item label="@FILES@"><action name="Execute" command="manzolo-commander" /></item>
+    <item label="@EDITOR@"><action name="Execute" command="manzolo-notepad" /></item>
+    <item label="@BROWSER@"><action name="Execute" command="firefox-esr" /></item>
+    <separator />
+    <item label="@REBOOT@"><action name="Execute" command="systemctl reboot" /></item>
+    <item label="@POWEROFF@"><action name="Execute" command="systemctl poweroff" /></item>
+  </menu>
+</openbox_menu>

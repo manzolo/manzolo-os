@@ -57,6 +57,7 @@ your PC.
     make run PROFILE=dms                # start it in QEMU
     make iso PROFILE=dms                # a live ISO
     make vhd PROFILE=dms BASE=arch      # a disk file for Ventoy (or ubuntu, debian)
+    make rescue                         # a live ISO with the tools to repair a PC
 
 `make help` lists the rest. Name, user, language and keyboard are in
 `distro.conf`; everything else is explained in **[docs/HOWTO.md](docs/HOWTO.md)**.

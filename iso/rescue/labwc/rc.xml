@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme><name>Distro</name><cornerRadius>8</cornerRadius></theme>
+  <keyboard>
+    <default />
+    <keybind key="W-t"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="firefox-esr" /></keybind>
+    <keybind key="W-space"><action name="Execute" command="distro-rescue --window" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+  </keyboard>
+</labwc_config>
