@@ -1,0 +1,7 @@
+Join a VPN with an OpenVPN profile (.ovpn): nothing to install.
+The window stays busy while the VPN is up; Ctrl+C closes it. Work from another terminal.
+
+  openvpn --config /path/to/profile.ovpn
+
+The import of NetworkManager refuses some profiles ("unsupported argument to route"):
+this command reads them as they are.

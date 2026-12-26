@@ -191,6 +191,12 @@ else
     (distro-rescue --window gparted >/dev/null 2>&1 &) ; sleep 9
 fi
 echo "@@ gparted=$(pgrep -c gpartedbin)"
+if ! grep -qw distro.text /proc/cmdline; then    # QEMU under sudo, as from the menu: its window opens
+    truncate -s 64M /tmp/stick.img
+    (sudo DISPLAY=:0 usb-boot-test --bios --ram 256 /tmp/stick.img >/tmp/stick.out 2>&1 &); sleep 10
+    echo "@@ window=$(pgrep -fc '^qemu-system.*USB Boot Test') $(grep -c 'gtk initialization failed' /tmp/stick.out)"
+    sudo pkill -f '^qemu-system.*USB Boot Test'
+fi
 echo "@@ keyboard=$XKB_DEFAULT_LAYOUT $(sed -n 's/^XKBLAYOUT=//p' /etc/default/keyboard)"
 echo "@@ speaks=$(words)"
 echo "@@ ram=$(free -m | awk '/^Mem/{print $3 " MB used of " $2}')"
@@ -252,6 +258,8 @@ def start(mode, before):
         check(mode, got.get("state") == "running ", "no failed unit", got.get("state", ""))
         check(mode, got.get("tools") == "", "the tools are there and answer", got.get("tools", ""))
         check(mode, got.get("asks") == "Run: sudo mchroot", "mchroot without sudo says so", got.get("asks", ""))
+        if mode != "text":
+            check(mode, got.get("window") == "1 0", "QEMU under sudo opens its window", got.get("window", ""))
         check(mode, got.get("disks") == "4" and got.get("used") == "", "the disks are seen and not used",
               "%s disks, used: %s" % (got.get("disks"), got.get("used")))
         check(mode, got.get("smart") == "4", "the health of the disks", got.get("smart", ""))

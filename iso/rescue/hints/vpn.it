@@ -1,0 +1,7 @@
+Entra in una VPN con un profilo OpenVPN (.ovpn): non c'è niente da installare.
+La finestra resta occupata finché la VPN è su; Ctrl+C la chiude. Lavora da un altro terminale.
+
+  openvpn --config /percorso/del/profilo.ovpn
+
+L'importazione di NetworkManager rifiuta certi profili («unsupported argument to route»):
+questo comando li legge così come sono.
