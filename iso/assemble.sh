@@ -103,7 +103,7 @@ In the running system the licence of a package is in
 
 Not all of it is free software: $nonfree packages come from Debian's non-free
 sections (firmware and microcode above all). They may be given to others,
-but have no source code, or a licence with more conditions.
+but most have no source code, or a licence with more conditions.
 
 The source code. A published ISO has, in the same release it is downloaded
 from, the list of its packages (the .packages.tsv file with its name) and the
@@ -112,7 +112,8 @@ source code of every one of them (the -sources.tar files):
     https://github.com/manzolo/manzolo-os/releases/tag/v$VERSION
 
 What makes this system out of Debian (scripts, settings, the look) is under
-the MIT license: https://github.com/manzolo/manzolo-os
+the MIT license: https://github.com/manzolo/manzolo-os . The GTK theme is
+made from GTK's own and keeps its licence, the GNU LGPL.
 
 These programs come with NO WARRANTY, to the extent permitted by law.
 END

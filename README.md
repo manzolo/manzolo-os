@@ -6,7 +6,7 @@ the notes on how it is made, so that you can make your own.
 
 ![The desktop with the terminal](docs/screenshots/dms-terminal.png)
 
-A personal project, still on its way to 1.0. Now at **0.12.4**; until 0.11
+A personal project, still on its way to 1.0. Now at **0.12.5**; until 0.11
 it was called Manzolo Distro, and its packages still are.
 
 ## Try it
@@ -87,15 +87,15 @@ running system it is in `/usr/share/doc/<package>/copyright`, and
 
 **Not all of it is free software.** The firmware of video cards, Wi-Fi and
 sound, and the corrections of the processors, come from Debian's
-`non-free-firmware` section: they may be given to others, but have no source
-code. The rescue ISO also has `hfsprogs` (for the disks of a Mac), from
+`non-free-firmware` section: they may be given to others, but most have no
+source code. The rescue ISO also has `hfsprogs` (for the disks of a Mac), from
 `non-free`.
 
 **The source code** is in every release, next to the ISOs:
 
 | File | What it is |
 |---|---|
-| `manzolo-<profile>-<version>.packages.tsv` | every package of that ISO: name, version, the source package it was built from and its version |
+| `manzolo-<profile>-<version>.packages.tsv` | every package of that ISO: name, version, the source package it was built from and its version (more than one row where other sources are built into it, as for the kernel) |
 | `manzolo-<version>-sources.tar.00`, `.01`, ... | the source packages of all four ISOs, at those versions, as Debian and DankLinux published them (about 4 GB) |
 
     sha256sum -c manzolo-*-sources.tar.sha256
@@ -112,6 +112,10 @@ repository). The Action that makes the ISOs downloads the sources too
 Manzolo OS is a personal project: it is not affiliated with Debian, Ubuntu,
 Arch Linux or any of the projects it is built on, and their names belong to
 their owners. It comes with no warranty.
+
+The GTK theme (`Distro`, `Distro-Indigo`) is not MIT: the build makes it from
+Adwaita, the theme inside GTK, by changing its colours, and it stays under
+GTK's licence, the GNU LGPL.
 
 ### The wallpaper
 

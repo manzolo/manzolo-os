@@ -119,7 +119,12 @@ $origins
 END
 
 # Its licence (the text of LICENSE, as Debian's format wants it).
+# The GTK theme is not ours: it is GTK's own with other colours, under the LGPL.
 install -D -m 644 /package/copyright "$pkg/usr/share/doc/$name/copyright"
+if [ -n "$graphical" ]; then
+    cat /package/copyright.gtk >> "$pkg/usr/share/doc/$name/copyright"
+    install -m 644 /usr/share/doc/libgtk-3-0t64/copyright "$pkg/usr/share/doc/$name/copyright.gtk"
+fi
 
 # No template, no path of the build, nobody but root as the owner.
 left=$(find "$pkg" -name '*.in')

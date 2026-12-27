@@ -1,0 +1,24 @@
+
+Files: usr/share/themes/Distro*/*
+Copyright: The GTK Team and others (the whole list is in copyright.gtk, here)
+ 2026 Andrea Manzi (the changes)
+License: LGPL-2+
+Comment: Made from Adwaita, the theme inside GTK 3: its blue is turned to
+ another colour, and a few rules are added at the end. The script that does it
+ is rootfs/branding/gtk-theme.py in https://github.com/manzolo/manzolo-os; the
+ source code of GTK (gtk+3.0) is in the -sources.tar files of the release of
+ this version there, and at https://deb.debian.org/debian/pool/main/g/gtk+3.0/
+
+License: LGPL-2+
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by the
+ Free Software Foundation; either version 2 of the License, or (at your
+ option) any later version.
+ .
+ This library is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ details.
+ .
+ On Debian systems the whole text is in /usr/share/common-licenses/LGPL-2 and
+ /usr/share/common-licenses/LGPL-2.1.

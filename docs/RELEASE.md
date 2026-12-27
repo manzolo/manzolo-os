@@ -38,9 +38,10 @@ list of the programs, "When something is wrong" (`distro-help`).
 
 **New since 0.12.3.** Nothing in the programs: the papers. Every release now
 has the list of the packages of each ISO and the source code of all of them,
-`LICENSES.txt` is in the root of each ISO, and the package of the distro
-carries its licence ("Licences and source code", below). The releases before
-this one had the ISOs alone, and were taken away for that.
+those built into another package included (the kernel is one: 0.12.4 had it
+in a file added later). `LICENSES.txt` is in the root of each ISO, and the
+package of the distro carries its licences: MIT for what is ours, the GNU
+LGPL for the GTK theme, which is made from GTK's own.
 
 **New since 0.12.2.** In the rescue ISO, `manzolo-disk-clone` 2.8.0: the image
 of a disk can be written on a smaller one, when its partitions fit there. An
@@ -98,7 +99,7 @@ author's own tools), each under its own licence: mostly the GNU GPL and
 LGPL, MIT, BSD. In a running system the licence of a package is in
 `/usr/share/doc/<package>/copyright`; `LICENSES.txt` is in the root of each
 ISO. Not all of it is free software: the firmware and the microcode come from
-Debian's `non-free-firmware` section, and the rescue ISO has `hfsprogs` from
+Debian's `non-free-firmware` section, most of it without source code, and the rescue ISO has `hfsprogs` from
 `non-free`. The source code of every package, at the version that is in the
 ISOs, is in the `-sources.tar` files of this release, as Debian and DankLinux
 published it; the author's own programs are under MIT, in

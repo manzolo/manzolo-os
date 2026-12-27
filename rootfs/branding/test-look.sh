@@ -126,7 +126,9 @@ same "the blue becomes the accent, the rest stays" \
 a { color: #cf5a0c; border-color: rgba(207, 90, 12, 0.5); }
 b { color: #353535; background: #cc0000; }
 c { background-image: url("resource:///org/gtk/libgtk/theme/Adwaita/assets/check-symbolic.svg"); }' \
-    "$(echo "$css" | theme '#cf5a0c' | sed '1,2d')"
+    "$(echo "$css" | theme '#cf5a0c' | sed '1,4d')"
+same "it says when it was changed, and GTK's licence" "$(date -u +%Y) LGPL" \
+    "$(echo "$css" | theme '#cf5a0c' | sed -n '1,4{s/.*Changed on \([0-9]*\)-.*/\1/p;s/.*GNU \(LGPL\),.*/\1/p}' | paste -sd' ')"
 same "it says how many colours it changed" "3 colours changed" \
     "$(echo "$css" | theme '#cf5a0c' | sed -n '2s/.*: \([0-9]* colours changed\).*/\1/p')"
 # Two shades of the same blue. The saturation is scaled as that of the base is

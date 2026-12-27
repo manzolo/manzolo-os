@@ -1,8 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: manzolo-os
 Source: https://github.com/manzolo/manzolo-os
-Comment: This package holds only the author's own files. The other packages
- of the system keep their licences, each in /usr/share/doc/PACKAGE/copyright.
+Comment: The other packages of the system keep their licences, each in /usr/share/doc/PACKAGE/copyright.
  The source code of the packages of a published ISO is in the release the
  ISO was downloaded from: https://github.com/manzolo/manzolo-os/releases
 

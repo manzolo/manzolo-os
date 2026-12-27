@@ -869,11 +869,17 @@ this was nobody's business; a release on GitHub is giving out.
   `out/sources/<id>-<version>-sources.tar.00`, `.01`, ... (4.2 GB at 0.12.3,
   in pieces under 2 GB, the most a release of GitHub takes) and a `.sha256`.
   A package that is in the author's repository is left out and named in the
-  `README.txt` of the archive. A source that is not found stops everything:
-  a version that Debian has replaced meanwhile is on `snapshot.debian.org`,
-  but building again is simpler.
+  `README.txt` of the archive. A version that Debian has replaced comes from
+  `snapshot.debian.org`; a source that is not found stops everything.
+- **The source a package names is not always the whole of it.** Debian's
+  kernel says `linux-signed-amd64`, which holds the signatures; the kernel is
+  in `linux`, and only `Built-Using` says so. 0.12.4 went out without it. The
+  lists have a row for those too, and `iso.sh` stops if the kernel's is not there.
+- **What you make from somebody's file is not yours alone**: our GTK theme is
+  Adwaita with other colours, so it is under GTK's LGPL
+  (`rootfs/package/copyright.gtk`), with the date and what was changed in it.
 - **The firmware is not free software**: it comes from Debian's
-  `non-free-firmware`, may be given to others, and has no source. Say so
+  `non-free-firmware`, may be given to others, and mostly has no source. Say so
   (`README.md`, `docs/RELEASE.md`), do not call the ISO "free software".
 - **If you take a release away, take all of it**: the sources go with the
   ISOs. An ISO left online without them is the mistake this section is for.

@@ -61,13 +61,24 @@ docker export "$cid" | docker run --rm -i \
 
 # What is inside, package by package, with the source each comes from: the
 # system, and the GRUB of the workbench, which is what starts the ISO.
-# scripts/sources.sh downloads those sources for the release.
+# scripts/sources.sh downloads those sources for the release. A package can be
+# made of other sources too (Built-Using, Static-Built-Using): a row for each.
+# The kernel is one: its own source, linux-signed-amd64, has the signatures
+# only, and the kernel is in "linux".
+built='${Package}\t${Version}\t${Built-Using}, ${Static-Built-Using}\n'
+rows_of_built() {
+    awk -F'\t' '{ n = split($3, of, /, */)
+                  for (i = 1; i <= n; i++) if (split(of[i], w, /[ ()=]+/) >= 2 && w[1] != "") print $1 "\t" $2 "\t" w[1] "\t" w[2] }'
+}
 fields='${Package}\t${Version}\t${source:Package}\t${source:Version}\n'
 {
     docker run --rm --network none --entrypoint dpkg-query "$system" -W -f "$fields"
     docker run --rm --network none --entrypoint dpkg-query "$tools" -W -f "$fields" grub-common grub-pc-bin grub-efi-amd64-bin
+    docker run --rm --network none --entrypoint dpkg-query "$system" -W -f "$built" | rows_of_built
+    docker run --rm --network none --entrypoint dpkg-query "$tools" -W -f "$built" grub-common grub-pc-bin grub-efi-amd64-bin | rows_of_built
 } | sort -u > "$out/${name%.iso}.packages.tsv"
 [[ $(wc -l < "$out/${name%.iso}.packages.tsv") -gt 100 ]] || { echo "the list of packages is too short" >&2; exit 1; }
+grep -qP '^linux-image-\S+\t\S+\tlinux\t' "$out/${name%.iso}.packages.tsv" || { echo "the source of the kernel is not in the list" >&2; exit 1; }
 
 (cd "$out" && sha256sum "$name" > "$name.sha256")
 ls -lh "$out"

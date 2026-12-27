@@ -23,6 +23,7 @@ refuses an accent too pale: GTK writes what is selected in white, whatever
 the accent, and white on yellow cannot be read.
 """
 import colorsys
+import datetime
 import re
 import sys
 
@@ -146,8 +147,10 @@ def main(argv):
     except NotATheme as why:
         sys.exit("gtk-theme: %s" % why)
     sys.stdout.write("/* GTK's theme (Adwaita) with its blue turned to %s by\n"
-                     " * branding/gtk-theme.py: %d colours changed, nothing else. */\n"
-                     % (argv[1], changed))
+                     " * branding/gtk-theme.py: %d colours changed, nothing else.\n"
+                     " * Changed on %s for Manzolo OS. GTK's theme is by the GTK Team and\n"
+                     " * others, under the GNU LGPL, version 2 or later, and so is this file. */\n"
+                     % (argv[1], changed, datetime.date.today().isoformat()))
     sys.stdout.write(css)
 
 
