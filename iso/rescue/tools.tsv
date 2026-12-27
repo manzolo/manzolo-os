@@ -4,9 +4,11 @@
 # how:  root   in the terminal, with sudo
 #       user   in the terminal, as the user (it asks for root by itself, or needs none)
 #       window a program with its own window, with sudo
+#       app    a program with its own window, as the user (it asks for root by itself)
 #       shell  a root shell, after the examples in hints/<id>.<language>
 mchroot	system	root	drive-harddisk-system-symbolic	Enter an installed system (chroot)	Entra in un sistema installato (chroot)	Repair a Linux from inside: GRUB, packages, passwords	Ripara un Linux da dentro: GRUB, pacchetti, password	mchroot
-manzolo-disk-clone	disks	root	edit-copy-symbolic	Clone disks, real and virtual	Clona dischi, veri e virtuali	Disk to disk, to an image, or back	Da disco a disco, verso un'immagine o al contrario	manzolo-disk-clone
+manzolo-disks	disks	app	drive-harddisk-symbolic	Disks, drawn (Manzolo Disks)	Dischi, disegnati (Manzolo Disks)	Copy and paste disks and partitions, make images	Copia e incolla dischi e partizioni, fai immagini	manzolo-disks
+manzolo-disk-clone	disks	root	edit-copy-symbolic	Clone disks, in text	Clona dischi, in testo	Disk to disk, to an image, or back	Da disco a disco, verso un'immagine o al contrario	manzolo-disk-clone
 gparted	disks	window	drive-multidisk-symbolic	Partitions (GParted)	Partizioni (GParted)	See, resize, create and format	Guarda, ridimensiona, crea e formatta	gparted
 partitions	disks	shell	utilities-terminal-symbolic	Partitions, in text (cfdisk)	Partizioni, in testo (cfdisk)	For who prefers the keyboard	Per chi preferisce la tastiera	cfdisk
 smart	disks	root	object-select-symbolic	Health of the disks (SMART)	Salute dei dischi (SMART)	What each disk says of itself; it only reads	Cosa dice di sé ogni disco; legge soltanto	distro-rescue --smart

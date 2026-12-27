@@ -3,6 +3,10 @@
 # the author's own tools, from his repository
 manzolo-chroot
 manzolo-disk-clone
+# its window, and what mounts and disconnects a disk for it
+manzolo-disks
+udisks2
+dmsetup
 vm-disk-manager
 usb-boot-test
 manzolo-app

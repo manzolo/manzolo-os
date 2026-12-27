@@ -897,7 +897,7 @@ layer over that ISO (`iso/rescue/`), so what changes in `dms` is in it at the
 next build. The installer is left out: one icon less that erases a disk.
 
 `distro-rescue` is its menu, the life ring in the dock: the author's own
-tools (`mchroot`, `manzolo-disk-clone`, `vm-disk-manager`, `usb-boot-test`,
+tools (`mchroot`, `manzolo-disks`, `manzolo-disk-clone`, `vm-disk-manager`, `usb-boot-test`,
 `ssh-manager`, `share-manager`, `manzolo-app`), GParted, the health of the
 disks, ddrescue, TestDisk and PhotoRec, BitLocker, the password of a Windows
 account, the tests of the memory. It starts each with `sudo` where it is

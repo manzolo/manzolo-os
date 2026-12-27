@@ -171,10 +171,13 @@ bad=""
 for t in mchroot manzolo-disk-clone vm-disk-manager usb-boot-test manzolo-app; do $t --version >/dev/null 2>&1 || bad="$bad $t"; done
 for t in ssh-manager share-manager; do $t list >/dev/null 2>&1 || $t --help >/dev/null 2>&1 || bad="$bad $t"; done
 for t in gparted testdisk photorec ddrescue smartctl chntpw dislocker memtester partclone.ntfs fsarchiver nmtui; do sudo sh -c "command -v $t" >/dev/null || bad="$bad $t"; done
+command -v manzolo-disks >/dev/null || bad="$bad manzolo-disks"
 manzolo-dialog --functions | grep -q . || bad="$bad manzolo-dialog"
 echo "@@ tools=$bad"
 echo "@@ size=$(wlr-randr 2>/dev/null | sed -n 's/^ *\([0-9x]*\) px.*current.*/\1/p') $(sed -n 's/^[A-Z]:\([0-9]*x[0-9]*\).*/\1/p' /sys/class/graphics/fb0/modes)"
 echo "@@ asks=$(mchroot 2>&1 | tail -n 1)"
+echo "@@ listed=$(sudo -n manzolo-disk-clone --list 2>/dev/null | awk -F'\t' '$1 == "disk"' | grep -c -F "$(printf '%s\n' $disks)")"
+echo "@@ pins=$(jq -r '.dockPins.dock[:3] | join(" ")' ~/.local/state/dms/session.json)"
 echo "@@ smart=$(sudo distro-rescue --smart 2>/dev/null | grep -c PASSED)"
 rm -rf /tmp/pic; mkdir /tmp/pic
 if grep -qw distro.text /proc/cmdline; then
@@ -186,10 +189,14 @@ elif pgrep -x niri >/dev/null; then
     niri msg action screenshot-screen --path /tmp/pic/menu.png; sleep 2
     niri msg action spawn -- distro-rescue --window gparted; sleep 9
     niri msg action screenshot-screen --path /tmp/pic/gparted.png; sleep 2
+    niri msg action spawn -- distro-rescue --window manzolo-disks; sleep 9
+    niri msg action screenshot-screen --path /tmp/pic/disks.png; sleep 2
 else
     export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=$(basename $(ls /run/user/$(id -u)/wayland-? | head -n 1)) DISTRO_SAFE=1
     (distro-rescue --window gparted >/dev/null 2>&1 &) ; sleep 9
+    (distro-rescue --window manzolo-disks >/dev/null 2>&1 &) ; sleep 9
 fi
+echo "@@ manzolo_disks=$(pgrep -xc manzolo-disks) $(ps -o user= -C manzolo-disks | grep -vc root) $(tr '\0' '\n' < /proc/$(pgrep -xo manzolo-disks)/environ | sed -n s/^MANZOLO_DISKS_LANGUAGE=//p)"
 echo "@@ gparted=$(pgrep -c gpartedbin)"
 if ! grep -qw distro.text /proc/cmdline; then    # QEMU under sudo, as from the menu: its window opens
     truncate -s 64M /tmp/stick.img
@@ -274,6 +281,9 @@ def start(mode, before):
             check(mode, got.get("again") == want, "the desktop changes language, three times", got.get("again", ""))
         if mode != "text":
             check(mode, got.get("gparted") == "1", "GParted opens", got.get("gparted", ""))
+            check(mode, got.get("manzolo_disks") == "1 1 " + ("en_US.UTF-8" if english else "it_IT.UTF-8"), "Manzolo Disks opens, as the user, in the language of the rescue", got.get("manzolo_disks", ""))
+        check(mode, got.get("listed") == "4", "the tool of Manzolo Disks reads the four disks", got.get("listed", ""))
+        check(mode, got.get("pins") == "distro-rescue it.manzolo.Disks gparted", "the dock has the rescue, the disks and GParted", got.get("pins", ""))
         check(mode, m.off(), "it powers off")
         print("      %-9s %s; user units failed: %s" % (mode, got.get("ram"), got.get("user") or "none"), flush=True)
         if mode == "3d":

@@ -46,6 +46,7 @@ start() {    # ID
         window) # root has another environment: it is told where the screen is
             sudo env WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" \
                 GDK_BACKEND=wayland "$command" >/dev/null 2>&1 || pause ;;
+        app) GDK_BACKEND=wayland "$command" >/dev/null 2>&1 || pause ;;
         shell)
             cat "$share/hints/$id.$lang"
             printf '\n'
@@ -63,7 +64,7 @@ menu() {
         section_now=""
         while IFS=$'\t' read -r id where how _ english italian _; do
             case $id in ''|'#'*) continue ;; esac
-            [ "$how" != window ] || [ -n "${WAYLAND_DISPLAY:-}" ] || continue    # no desktop, no windows
+            case $how in window|app) [ -n "${WAYLAND_DISPLAY:-}" ] || continue ;; esac    # no desktop, no windows
             if [ "$where" != "$section_now" ]; then
                 section_now=$where
                 rows+=(".$where" "── $(section "$where")")
@@ -94,7 +95,7 @@ case "${1:-}" in
     --list) grep -v '^#' "$share/tools.tsv" ;;
     --window)
         shift
-        if [ "${1:-}" ] && grep -qP "^\Q$1\E\t[^\t]*\twindow\t" "$share/tools.tsv"; then start "$1"
+        if [ "${1:-}" ] && grep -qP "^\Q$1\E\t[^\t]*\t(window|app)\t" "$share/tools.tsv"; then start "$1"
         elif [ -z "${1:-}" ] && distro-rescue-gtk; then :
         elif [ -z "${DISTRO_SAFE:-}" ] && command -v ptyxis >/dev/null; then exec ptyxis --new-window -T "$(say Rescue Soccorso)" -x "$0 ${1:-}"
         else exec foot -W 100x30 "$0" "$@"; fi ;;

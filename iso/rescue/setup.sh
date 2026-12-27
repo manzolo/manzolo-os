@@ -15,6 +15,13 @@ systemctl enable distro-language.service
 # the two languages it can speak, whichever the distro was made with
 for one in it_IT.UTF-8 en_US.UTF-8; do grep -q "^$one " /etc/locale.gen || echo "$one UTF-8" >> /etc/locale.gen; done
 locale-gen >/dev/null
+# Manzolo Disks is in English unless told: here it speaks the language of the rescue, from the dock too
+cat > /usr/local/bin/manzolo-disks <<'WRAPPER'
+#!/bin/sh
+MANZOLO_DISKS_LANGUAGE=${LANG:-en}; export MANZOLO_DISKS_LANGUAGE
+exec /usr/bin/manzolo-disks "$@"
+WRAPPER
+chmod 755 /usr/local/bin/manzolo-disks
 test -x /usr/local/bin/distro-rescue-gtk
 cp "$here/distro-rescue.svg" /usr/share/icons/hicolor/scalable/apps/
 # every program of the menu is there, and every shell has its examples
@@ -46,8 +53,9 @@ for id in mchroot manzolo-disk-clone vm-disk-manager usb-boot-test ssh-manager s
 done
 # GParted's own icon asks for a password nobody has set: ours starts it.
 entry gparted "GParted" "GParted" gparted gparted
+test -s /usr/share/applications/it.manzolo.Disks.desktop    # the name the dock knows it by
 for f in /etc/skel/.local/state/dms/session.json /home/*/.local/state/dms/session.json; do
-    pins=$(jq '.dockPins.dock |= ["distro-rescue", "gparted"] + .' "$f")
+    pins=$(jq '.dockPins.dock |= ["distro-rescue", "it.manzolo.Disks", "gparted"] + .' "$f")
     printf '%s\n' "$pins" > "$f"
 done
 # The menu is there when the desktop is.

@@ -18,7 +18,7 @@ system to RAM, so the stick can be removed.
 
 **The rescue ISO.** For a PC that does not start, a disk that is dying,
 files deleted by mistake. A window has the tools by subject: enter an
-installed Linux, clone disks, partitions, health of the disks, ddrescue,
+installed Linux, copy and clone disks, partitions, health of the disks, ddrescue,
 TestDisk and PhotoRec, network shares, BitLocker, the password of a Windows
 account, memory and processor; Memtest86+ is in the boot menu. The disks are
 not mounted, assembled or used for swap until you choose to. It starts in
@@ -35,6 +35,17 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 **Keep the stick.** If an installed system does not start any more, start
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
+
+**New since 0.12.5.** In the rescue ISO, Manzolo Disks: a window with every
+disk drawn as it is, in the "Rescue" window and in the dock. Copy a disk or a
+partition and paste it on another, make an image of a disk or of one partition
+and write it back, make, delete, rename and mount partitions. A disk can be pasted on a smaller one:
+the partitions with data (ext, NTFS) are made smaller on the copy, never
+below what they hold, and the disk that is copied is not touched. It works
+through `manzolo-disk-clone` 2.12.0, which does the same in text. It is a
+personal tool, as is: it writes on disks and may have faults, so have a
+backup. Tried on disks made for it and in virtual machines, not on real PCs.
+The other three ISOs have nothing new of ours.
 
 **New since 0.12.3.** Nothing in the programs: the papers. Every release now
 has the list of the packages of each ISO and the source code of all of them,
