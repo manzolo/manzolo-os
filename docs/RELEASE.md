@@ -14,7 +14,7 @@ Boot off). Nothing is written to the disks of the PC: what you change lives
 in RAM and is gone at power off. The second boot entry copies the whole
 system to RAM, so the stick can be removed.
 
-**The rescue ISO: new.** For a PC that does not start, a disk that is dying,
+**The rescue ISO.** For a PC that does not start, a disk that is dying,
 files deleted by mistake. A window has the tools by subject: enter an
 installed Linux, clone disks, partitions, health of the disks, ddrescue,
 TestDisk and PhotoRec, network shares, BitLocker, the password of a Windows
@@ -34,9 +34,24 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
-**New since 0.12.0.** The rescue ISO. In the other three nothing of ours
-has changed: they carry the packages of today, with Manzolo Notepad 0.23.0
-in the graphical ones.
+**New since 0.12.1: the tools of the rescue ISO. If you have the rescue ISO
+0.12.1, please replace it.** Some of its tools had serious faults:
+`vm-disk-manager` could detach disk images and encrypted disks that something
+else was using, and `manzolo-disk-clone` could call a copy done when it was
+not whole, or write over a disk that was part of a mounted Btrfs. In this one:
+
+- they are corrected, and were tried on disks made for it in virtual machines;
+- cloning "only what is in use" leaves out the space that is in no partition:
+  a 250 GB disk with 34 GB of partitions became an image of 10 GB;
+- the menus of the tools have one style;
+- trying a USB stick in QEMU opens its window by itself;
+- there is a line for OpenVPN, for the profiles NetworkManager refuses.
+
+The other three ISOs have nothing new of ours: they carry the packages of
+today.
+
+**New since 0.12.0.** The rescue ISO, and Manzolo Notepad 0.23.0 in the
+graphical ones.
 
 **New since 0.9.0.** The name: Manzolo Distro is now Manzolo OS, written with
 its version when it starts, in the boot menu and in the login window (the
@@ -49,11 +64,11 @@ first start.
 **Known, not solved yet.** On a PC with an NVIDIA RTX 3080 the screen stays
 black while the system starts, until the first window: the boot screen with
 the name is not seen there (at power off it is). In a virtual machine it is.
-The disk files of the three bases were started on that PC; the ISOs of this
-release only in virtual machines, but for the rescue ISO: one built the same
-day was started on that PC. Its Wi-Fi has not been tried.
+The ISOs of this release were started only in virtual machines, but for the
+rescue ISO: one built the same day was started on that PC, and cloned a disk
+there. Its Wi-Fi and its VPN have not been tried on a real PC.
 
-**Already installed 0.8.0, 0.9.0 or 0.12.0?** Nothing to install again: get the package of
+**Already installed 0.8.0, 0.9.0, 0.12.0 or 0.12.1?** Nothing to install again: get the package of
 your profile once (`shell`, `desktop` or `dms`), then `apt upgrade` does it.
 
     sudo apt update && sudo apt install manzolo-distro-desktop
