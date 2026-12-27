@@ -201,12 +201,14 @@ echo "@@ keyboard=$XKB_DEFAULT_LAYOUT $(sed -n 's/^XKBLAYOUT=//p' /etc/default/k
 echo "@@ speaks=$(words)"
 echo "@@ ram=$(free -m | awk '/^Mem/{print $3 " MB used of " $2}')"
 if pgrep -x niri >/dev/null || pgrep -x Xorg >/dev/null; then    # the other language, and the desktop again
+    # the compositor only: for a tenth of a second there is also a "niri" command the desktop asks something to
+    compositor() { pgrep -fx 'niri --session' || pgrep -x labwc; }
     for lang in en it en; do
-        old=$(pgrep -x niri || pgrep -x labwc)
+        old=$(compositor)
         sudo distro-language $lang
-        for _ in $(seq 40); do sleep 1; new=$(pgrep -x niri || pgrep -x labwc); [ -n "$new" ] && [ "$new" != "$old" ] && [ -n "$(words)" ] && break; done
+        for _ in $(seq 40); do sleep 1; new=$(compositor); [ -n "$new" ] && [ "$new" != "$old" ] && [ -n "$(words)" ] && break; done
         sleep 3
-        again="$again$(words) $(for d in niri labwc; do pgrep -xc $d; done | tr '\n' ' ')$(menus) $(systemctl --failed --plain --no-legend | cut -d' ' -f1 | tr '\n' ' ')"
+        again="$again$(words) $(pgrep -fxc 'niri --session') $(pgrep -xc labwc) $(menus) $(systemctl --failed --plain --no-legend | cut -d' ' -f1 | tr '\n' ' ')"
         [ -n "$(words)" ] || { sudo journalctl -b --no-pager -o short-monotonic -u greetd -u distro-language-restart -t distro-session | tail -n 40; cat $XDG_RUNTIME_DIR/xorg.log | tail -n 20; break; }
     done
     sleep 3

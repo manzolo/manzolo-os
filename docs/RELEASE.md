@@ -34,18 +34,22 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
-**New since 0.12.1: the tools of the rescue ISO. If you have the rescue ISO
-0.12.1, please replace it.** Some of its tools had serious faults:
-`vm-disk-manager` could detach disk images and encrypted disks that something
-else was using, and `manzolo-disk-clone` could call a copy done when it was
-not whole, or write over a disk that was part of a mounted Btrfs. In this one:
+**New since 0.12.2.** In the rescue ISO, `manzolo-disk-clone` 2.8.0: the image
+of a disk can be written on a smaller one, when its partitions fit there. An
+image of a 250 GB disk with 34 GB of partitions went on one of 50 GB, in a
+virtual machine, and the system in it started. No partition is made smaller:
+if they do not fit, it says so and writes nothing. And the name of an image
+now ends as its format does.
 
-- they are corrected, and were tried on disks made for it in virtual machines;
-- cloning "only what is in use" leaves out the space that is in no partition:
-  a 250 GB disk with 34 GB of partitions became an image of 10 GB;
-- the menus of the tools have one style;
-- trying a USB stick in QEMU opens its window by itself;
-- there is a line for OpenVPN, for the profiles NetworkManager refuses.
+**If you have the rescue ISO 0.12.1, please replace it.** Some of its tools
+had serious faults: `vm-disk-manager` could detach disk images and encrypted
+disks that something else was using, and `manzolo-disk-clone` could call a
+copy done when it was not whole, or write over a disk that was part of a
+mounted Btrfs. Since 0.12.2 they are corrected, and were tried on disks made
+for it in virtual machines. Also since 0.12.2: cloning "only what is in use"
+leaves out the space that is in no partition, the menus of the tools have one
+style, trying a USB stick in QEMU opens its window by itself, and there is a
+line for OpenVPN, for the profiles NetworkManager refuses.
 
 The other three ISOs have nothing new of ours: they carry the packages of
 today.
@@ -64,11 +68,11 @@ first start.
 **Known, not solved yet.** On a PC with an NVIDIA RTX 3080 the screen stays
 black while the system starts, until the first window: the boot screen with
 the name is not seen there (at power off it is). In a virtual machine it is.
-The ISOs of this release were started only in virtual machines, but for the
-rescue ISO: one built the same day was started on that PC, where cloning a
-disk, QEMU, the Wi-Fi and the VPN work.
+The ISOs of this release were started only in virtual machines. The rescue
+ISO 0.12.2 was started on that PC, where cloning a disk, QEMU, the Wi-Fi and
+the VPN work.
 
-**Already installed 0.8.0, 0.9.0, 0.12.0 or 0.12.1?** Nothing to install again: get the package of
+**Already installed 0.8.0 or later?** Nothing to install again: get the package of
 your profile once (`shell`, `desktop` or `dms`), then `apt upgrade` does it.
 
     sudo apt update && sudo apt install manzolo-distro-desktop
