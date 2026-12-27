@@ -65,8 +65,8 @@ first start.
 black while the system starts, until the first window: the boot screen with
 the name is not seen there (at power off it is). In a virtual machine it is.
 The ISOs of this release were started only in virtual machines, but for the
-rescue ISO: one built the same day was started on that PC, and cloned a disk
-there. Its Wi-Fi and its VPN have not been tried on a real PC.
+rescue ISO: one built the same day was started on that PC, where cloning a
+disk, QEMU, the Wi-Fi and the VPN work.
 
 **Already installed 0.8.0, 0.9.0, 0.12.0 or 0.12.1?** Nothing to install again: get the package of
 your profile once (`shell`, `desktop` or `dms`), then `apt upgrade` does it.
