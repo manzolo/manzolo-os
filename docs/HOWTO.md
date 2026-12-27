@@ -62,6 +62,7 @@ You are logged in on the serial console. `sudo poweroff` to leave.
     iso/gui/                     its graphical face (GTK 3, C), with its test
     iso/rescue/                  what the rescue ISO adds to that of dms
     scripts/install-test.sh      installs the ISO in QEMU and boots the disk
+    scripts/sources.sh           the source code of the packages of the ISOs
     docs/video/                  the installation filmed: the take and the cut
 
 ## The build, step by step
@@ -818,7 +819,9 @@ Four pieces:
   with GRUB for both firmwares that is also a valid disk (a USB stick).
   The `fstab` of the disk image is emptied: systemd would wait for a disk
   that a live system does not have.
-- `scripts/iso.sh` ties them together and writes the `.sha256`.
+- `scripts/iso.sh` ties them together and writes the `.sha256` and the
+  `.packages.tsv`: every package of the ISO with the source it comes from.
+  `LICENSES.txt`, in the root of the ISO, says whose programs these are.
 
 The second menu entry adds `toram`: the whole system is copied into memory,
 and the stick can be pulled out.
@@ -846,6 +849,37 @@ installs and updates each in QEMU, and only if all three pass attaches the
 ISOs, their `.sha256` and the packages to the release of the tag, with
 `docs/RELEASE.md` as its text. So the ISO people download is built from the
 public code, not on someone's PC. All the steps: "Publishing a version".
+
+### Other people's programs, and their source code
+
+An ISO is Debian's packages, a few from other repositories, and ours. Ours
+are under MIT; most of the others are under the GPL, and the GPL asks one
+thing of who gives out a program: to give out its source code too, at that
+version, from the same place. While the ISO was only on the author's disk
+this was nobody's business; a release on GitHub is giving out.
+
+- **Each package keeps its licence** in `/usr/share/doc/<package>/copyright`.
+  Debian's Docker image is told to drop that folder, except those files: do
+  not "save space" by removing them. Our own package has one too
+  (`rootfs/package/copyright`, the text of `LICENSE`).
+- **`make sources`** (`scripts/sources.sh`) reads the `.packages.tsv` of the
+  ISOs and downloads every source package at that very version, from Debian
+  and, for the shell of `dms`, from the DankLinux repositories; apt checks
+  them against the signed indexes. It leaves
+  `out/sources/<id>-<version>-sources.tar.00`, `.01`, ... (4.2 GB at 0.12.3,
+  in pieces under 2 GB, the most a release of GitHub takes) and a `.sha256`.
+  A package that is in the author's repository is left out and named in the
+  `README.txt` of the archive. A source that is not found stops everything:
+  a version that Debian has replaced meanwhile is on `snapshot.debian.org`,
+  but building again is simpler.
+- **The firmware is not free software**: it comes from Debian's
+  `non-free-firmware`, may be given to others, and has no source. Say so
+  (`README.md`, `docs/RELEASE.md`), do not call the ISO "free software".
+- **If you take a release away, take all of it**: the sources go with the
+  ISOs. An ISO left online without them is the mistake this section is for.
+
+The names of the other projects are theirs: say what the system is built on,
+not that it is theirs or approved by them.
 
 ## The rescue ISO
 
@@ -1085,8 +1119,9 @@ were on `main` and on the author's disk while the last release was still
        git tag "v$(cat VERSION)" && git push origin "v$(cat VERSION)"
 
 5. **Wait for the Action** (`gh run watch`). Three profiles and the rescue
-   ISO green, or no release at all. Then look at it: four ISOs, four
-   `.sha256`, three packages.
+   ISO green, the sources downloaded, or no release at all. Then look at
+   it: four ISOs, four `.sha256`, four `.packages.tsv`, three packages, and
+   the `-sources.tar` pieces with their `.sha256`.
 
        gh release view "v$(cat VERSION)"
 

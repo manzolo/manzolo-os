@@ -49,6 +49,9 @@ iso: ## Make out/$(PROFILE)/iso/*.iso: PROFILE as a live ISO for BIOS and UEFI (
 rescue: ## Make out/rescue/iso/*.iso: the live ISO of dms with the tools for a PC that does not start
 	@RESCUE=1 scripts/iso.sh
 
+sources: ## Make out/sources/*-sources.tar.NN: the source code of the packages of the ISOs made here, for a release
+	@scripts/sources.sh
+
 install-test: ## Install the ISO of PROFILE on an empty disk in QEMU, then boot that disk (BIOS, UEFI)
 	@scripts/install-test.sh out/$(PROFILE)/iso/*-$(PROFILE)-$(file < VERSION).iso
 
@@ -58,4 +61,4 @@ package: ## Make out/packages/*.deb: our own files, one package per profile, for
 clean: ## Remove out/
 	rm -rf out
 
-.PHONY: help build run boot-time screenshot tour sheet vm vm-screenshot vm-rm vhd vhd-test iso rescue install-test package clean
+.PHONY: help build run boot-time screenshot tour sheet vm vm-screenshot vm-rm vhd vhd-test iso rescue sources install-test package clean

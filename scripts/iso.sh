@@ -59,5 +59,15 @@ docker export "$cid" | docker run --rm -i \
     -e VERSION="$version" -e PACK_NO_DISK=1 -e ISO_NAME="$name" \
     "$tools" sh -c 'sh /pack.sh && sh /assemble.sh'
 
+# What is inside, package by package, with the source each comes from: the
+# system, and the GRUB of the workbench, which is what starts the ISO.
+# scripts/sources.sh downloads those sources for the release.
+fields='${Package}\t${Version}\t${source:Package}\t${source:Version}\n'
+{
+    docker run --rm --network none --entrypoint dpkg-query "$system" -W -f "$fields"
+    docker run --rm --network none --entrypoint dpkg-query "$tools" -W -f "$fields" grub-common grub-pc-bin grub-efi-amd64-bin
+} | sort -u > "$out/${name%.iso}.packages.tsv"
+[[ $(wc -l < "$out/${name%.iso}.packages.tsv") -gt 100 ]] || { echo "the list of packages is too short" >&2; exit 1; }
+
 (cd "$out" && sha256sum "$name" > "$name.sha256")
 ls -lh "$out"

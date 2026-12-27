@@ -118,6 +118,9 @@ $origins
 };
 END
 
+# Its licence (the text of LICENSE, as Debian's format wants it).
+install -D -m 644 /package/copyright "$pkg/usr/share/doc/$name/copyright"
+
 # No template, no path of the build, nobody but root as the owner.
 left=$(find "$pkg" -name '*.in')
 [ -z "$left" ] || { echo "templates left in the package: $left" >&2; exit 1; }

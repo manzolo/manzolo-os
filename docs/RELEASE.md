@@ -7,6 +7,8 @@ you can read in the repository is what is inside.
 | `manzolo-desktop-*.iso` | a light desktop (labwc + waybar) |
 | `manzolo-dms-*.iso` | niri + DankMaterialShell; needs working 3D graphics |
 | `manzolo-rescue-*.iso` | the desktop of `dms` with the tools for a PC that does not start; it is not to be installed |
+| `*.packages.tsv` | the packages of each ISO: name, version, source package |
+| `manzolo-*-sources.tar.00`, `.01`, ... | the source code of those packages (about 4 GB: only for who wants it) |
 
 **How to use one.** Write it to a USB stick (`dd`, or any image writer), put
 it on a Ventoy disk, or burn a DVD. It boots on BIOS and UEFI PCs (Secure
@@ -83,5 +85,23 @@ does not ask: a password inside a published ISO would be known to everyone.
 Check the download with the `.sha256` file next to each ISO:
 
     sha256sum -c manzolo-dms-*.iso.sha256
+
+**Licences and source code.** The ISOs are a Debian 13 system with other
+programs added (the shell of `dms` from the DankLinux repositories, the
+author's own tools), each under its own licence: mostly the GNU GPL and
+LGPL, MIT, BSD. In a running system the licence of a package is in
+`/usr/share/doc/<package>/copyright`; `LICENSES.txt` is in the root of each
+ISO. Not all of it is free software: the firmware and the microcode come from
+Debian's `non-free-firmware` section, and the rescue ISO has `hfsprogs` from
+`non-free`. The source code of every package, at the version that is in the
+ISOs, is in the `-sources.tar` files of this release, as Debian and DankLinux
+published it; the author's own programs are under MIT, in
+[his repositories](https://github.com/manzolo). To open the archive:
+
+    sha256sum -c manzolo-*-sources.tar.sha256
+    cat manzolo-*-sources.tar.[0-9]* | tar -x
+
+Manzolo OS is not affiliated with Debian or with the other projects it is
+built on, and comes with no warranty.
 
 How it is made, and how to make your own: [docs/HOWTO.md](https://github.com/manzolo/manzolo-os/blob/main/docs/HOWTO.md).

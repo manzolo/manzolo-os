@@ -1,7 +1,8 @@
 # On a tag v<version>: build the live ISO of every profile, start each in QEMU,
 # install it and update what was installed (BIOS and UEFI); build the rescue
 # ISO too, and start it on disks that must stay as they are. Only if all four
-# pass, the ISOs and the packages go to the GitHub release of the tag.
+# pass, the ISOs and the packages go to the GitHub release of the tag, with
+# the list of the packages of each ISO and the source code of all of them.
 # The ISO that people download is the one built here, from the public code.
 name: iso
 
@@ -64,6 +65,13 @@ jobs:
           compression-level: 0
           retention-days: 3
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ matrix.profile }}
+          path: out/${{ matrix.profile }}/iso/*.packages.tsv
+          if-no-files-found: error
+          retention-days: 3
+
   rescue:
     runs-on: ubuntu-24.04  # as above
     steps:
@@ -101,8 +109,39 @@ jobs:
           compression-level: 0
           retention-days: 3
 
-  release:
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-rescue
+          path: out/rescue/iso/*.packages.tsv
+          if-no-files-found: error
+          retention-days: 3
+
+  # The source code of every package of the four ISOs, at the versions that
+  # are in them: who gives out a program under the GPL gives out its source,
+  # from the same place. One source missing, and there is no release.
+  sources:
     needs: [iso, rescue]
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: lists
+          pattern: 'packages-*'
+          merge-multiple: true
+      - name: Download them
+        run: |
+          test "$(find lists -name '*.packages.tsv' | wc -l)" = 4
+          scripts/sources.sh lists/*.packages.tsv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sources
+          path: out/sources/*
+          compression-level: 0
+          retention-days: 3
+
+  release:
+    needs: [iso, rescue, sources]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-26.04
     steps:
@@ -110,7 +149,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: files
-          pattern: '{shell,desktop,dms,rescue}'
+          pattern: '{shell,desktop,dms,rescue,sources,packages-*}'
           merge-multiple: true
       - name: All of them, or none
         env:
@@ -118,6 +157,8 @@ jobs:
         run: |
           test "$(find files -name '*.iso' | wc -l)" = 4
           test "$(find files -name '*.deb' | wc -l)" = 3
+          test "$(find files -name '*.packages.tsv' | wc -l)" = 4
+          test "$(find files -name '*-sources.tar.[0-9]*' | wc -l)" -ge 1
           (cd files && sha256sum -c ./*.sha256)
           gh release create "$GITHUB_REF_NAME" --title "Manzolo OS ${GITHUB_REF_NAME#v}" \
             --notes-file docs/RELEASE.md files/*

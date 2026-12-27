@@ -72,8 +72,48 @@ your PC.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). It covers the files in this repository; the
-packages installed in the image keep their own licenses.
+MIT, see [LICENSE](LICENSE). It covers the files in this repository: the
+scripts, the settings, the look. The packages installed in the image keep
+their own licenses.
+
+### What is in the ISOs
+
+An ISO is made of other people's programs: the packages of Debian 13, the
+shell of `dms` (niri, DankMaterialShell, Quickshell and what they need, from
+the DankLinux repositories) and the author's own tools. Each has its own
+licence, mostly the GNU GPL and LGPL, MIT, BSD, Apache and Mozilla ones: in a
+running system it is in `/usr/share/doc/<package>/copyright`, and
+`LICENSES.txt` in the root of the ISO says the same without starting it.
+
+**Not all of it is free software.** The firmware of video cards, Wi-Fi and
+sound, and the corrections of the processors, come from Debian's
+`non-free-firmware` section: they may be given to others, but have no source
+code. The rescue ISO also has `hfsprogs` (for the disks of a Mac), from
+`non-free`.
+
+**The source code** is in every release, next to the ISOs:
+
+| File | What it is |
+|---|---|
+| `manzolo-<profile>-<version>.packages.tsv` | every package of that ISO: name, version, the source package it was built from and its version |
+| `manzolo-<version>-sources.tar.00`, `.01`, ... | the source packages of all four ISOs, at those versions, as Debian and DankLinux published them (about 4 GB) |
+
+    sha256sum -c manzolo-*-sources.tar.sha256
+    cat manzolo-*-sources.tar.[0-9]* | tar -x
+
+The author's own packages are not in that archive: they are under MIT, and
+their source is public
+([BashCollection](https://github.com/manzolo/BashCollection),
+[Manzolo Commander](https://github.com/manzolo/manzolo-commander),
+[Manzolo Notepad](https://github.com/manzolo/manzolo-notepad), this
+repository). The Action that makes the ISOs downloads the sources too
+(`scripts/sources.sh`), and without all of them there is no release.
+
+Manzolo OS is a personal project: it is not affiliated with Debian, Ubuntu,
+Arch Linux or any of the projects it is built on, and their names belong to
+their owners. It comes with no warranty.
+
+### The wallpaper
 
 The wallpaper (`rootfs/branding/wallpaper.jpg`) is an AI-generated picture
 made from a family photo of the author as a child, the same used in
