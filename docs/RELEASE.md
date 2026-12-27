@@ -36,6 +36,12 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.3.** Nothing in the programs: the papers. Every release now
+has the list of the packages of each ISO and the source code of all of them,
+`LICENSES.txt` is in the root of each ISO, and the package of the distro
+carries its licence ("Licences and source code", below). The releases before
+this one had the ISOs alone, and were taken away for that.
+
 **New since 0.12.2.** In the rescue ISO, `manzolo-disk-clone` 2.8.0: the image
 of a disk can be written on a smaller one, when its partitions fit there. An
 image of a 250 GB disk with 34 GB of partitions went on one of 50 GB, in a
