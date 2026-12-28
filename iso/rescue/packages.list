@@ -5,6 +5,8 @@ manzolo-chroot
 manzolo-disk-clone
 # its window, and what mounts and disconnects a disk for it
 manzolo-disks
+# temperatures and fans of the PC in a window: it only looks, its regulator is not started
+manzolo-cooling
 udisks2
 dmsetup
 vm-disk-manager

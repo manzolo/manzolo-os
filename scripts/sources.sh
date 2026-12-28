@@ -109,7 +109,8 @@ here as its makers give it: for most of it, without source code.
 
 Not here, because they are the author's own, under the MIT license, and
 their source is public (https://github.com/manzolo: BashCollection,
-manzolo-commander, manzolo-notepad, manzolo-disks, manzolo-os):
+manzolo-commander, manzolo-notepad, manzolo-disks, manzolo-cooling,
+manzolo-os):
 
 $(sed 's/^/  /' /tmp/own)
 END

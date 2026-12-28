@@ -54,8 +54,12 @@ done
 # GParted's own icon asks for a password nobody has set: ours starts it.
 entry gparted "GParted" "GParted" gparted gparted
 test -s /usr/share/applications/it.manzolo.Disks.desktop    # the name the dock knows it by
+test -s /usr/share/applications/it.manzolo.Cooling.desktop
+# Manzolo Cooling only looks here: the regulator that drives fans and pumps came with it, and stays off.
+if systemctl is-enabled manzolo-cooling.service 2>/dev/null | grep -qx enabled; then echo "rescue: the regulator of the fans is enabled" >&2; exit 1; fi
+test ! -e /etc/manzolo-cooling.conf
 for f in /etc/skel/.local/state/dms/session.json /home/*/.local/state/dms/session.json; do
-    pins=$(jq '.dockPins.dock |= ["distro-rescue", "it.manzolo.Disks", "gparted"] + .' "$f")
+    pins=$(jq '.dockPins.dock |= ["distro-rescue", "it.manzolo.Disks", "gparted", "it.manzolo.Cooling"] + .' "$f")
     printf '%s\n' "$pins" > "$f"
 done
 # The menu is there when the desktop is.

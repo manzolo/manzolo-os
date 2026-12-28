@@ -5,6 +5,7 @@
     <item label="@RESCUE@"><action name="Execute" command="distro-rescue --window" /></item>
     <item label="Manzolo Disks"><action name="Execute" command="distro-rescue --window manzolo-disks" /></item>
     <item label="GParted"><action name="Execute" command="distro-rescue --window gparted" /></item>
+    <item label="Manzolo Cooling"><action name="Execute" command="distro-rescue --window manzolo-cooling" /></item>
     <separator />
     <item label="@TERMINAL@"><action name="Execute" command="foot" /></item>
     <item label="@FILES@"><action name="Execute" command="manzolo-commander" /></item>

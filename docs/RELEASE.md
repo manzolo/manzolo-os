@@ -36,6 +36,17 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.7.** In the rescue ISO, Manzolo Cooling 0.2.0: the
+temperatures of the PC by kind of thing (processor, video card, disks,
+memory, board) and its fans, in the "Rescue" window under "The computer" and
+in the dock. Here it only looks: its regulator, which can drive fans and
+pumps, comes with it and is not started, and does not start without a
+configuration somebody wrote. Manzolo Disks is 0.5.0 with
+`manzolo-disk-clone` 2.13.0: a partition (ext, NTFS) is pasted in a smaller
+space too. Tried in virtual machines, which have no sensors and no fans: on a
+real PC the window of the temperatures was seen only on the author's. The
+other three ISOs have nothing new of ours.
+
 **New since 0.12.6: please replace that rescue ISO.** Its Manzolo Disks froze
 when the language was changed from the menu, or when the menu of the right
 button was open while the disks were read again. Worse, if a disk was
