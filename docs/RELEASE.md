@@ -36,6 +36,14 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.9.** In the rescue ISO, Manzolo Cooling 0.5.0: a page for
+the lights of a Corsair Lighting Node Pro and of a Corsair Commander Pro
+(effect, colours, speed, brightness), which appears only where there are
+such lights; they are told by the regulator, which a rescue does not start,
+so here the page only shows them. `vm-disk-manager` is 4.5.0. Tried in
+virtual machines, which have no lights. The other three ISOs have nothing
+new of ours.
+
 **New since 0.12.8.** In the rescue ISO, Manzolo Cooling 0.3.0: the page
 of the temperatures has a bar for each sensor, and what is warm is amber,
 what is too hot is red. Under "Other hardware" a button reads the
