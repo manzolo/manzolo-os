@@ -36,6 +36,15 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.8.** In the rescue ISO, Manzolo Cooling 0.3.0: the page
+of the temperatures has a bar for each sensor, and what is warm is amber,
+what is too hot is red. Under "Other hardware" a button reads the
+temperature of the SATA disks, another looks for the fans of the
+motherboard; they take the place of commands to type. The regulator is
+still not started: a rescue is no place to drive the fans of a PC. Tried in
+virtual machines, which have no sensors. The other three ISOs have nothing
+new of ours.
+
 **New since 0.12.7.** In the rescue ISO, Manzolo Cooling 0.2.0: the
 temperatures of the PC by kind of thing (processor, video card, disks,
 memory, board) and its fans, in the "Rescue" window under "The computer" and
