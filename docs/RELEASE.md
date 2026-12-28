@@ -36,6 +36,17 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.6: please replace that rescue ISO.** Its Manzolo Disks froze
+when the language was changed from the menu, or when the menu of the right
+button was open while the disks were read again. Worse, if a disk was
+replaced by another that took its name while the box to choose an image was
+open, the question to confirm was about the new one: now it stops and has you
+choose again. Dragging a disk onto another with the mouse works. A file that
+is no image, whatever its name, is refused before anything is asked. These
+are Manzolo Disks 0.4.2 and `manzolo-disk-clone` 2.12.2, tried in virtual
+machines with mouse and keyboard, on disks made for it. The other three
+ISOs have nothing new of ours.
+
 **New since 0.12.5.** In the rescue ISO, Manzolo Disks: a window with every
 disk drawn as it is, in the "Rescue" window and in the dock. Copy a disk or a
 partition and paste it on another, make an image of a disk or of one partition
@@ -90,7 +101,8 @@ black while the system starts, until the first window: the boot screen with
 the name is not seen there (at power off it is). In a virtual machine it is.
 The ISOs of this release were started only in virtual machines. The rescue
 ISO 0.12.2 was started on that PC, where cloning a disk, QEMU, the Wi-Fi and
-the VPN work.
+the VPN work. 0.12.6 was started there too, and showed its disks in Manzolo
+Disks.
 
 **Already installed 0.8.0 or later?** Nothing to install again: get the package of
 your profile once (`shell`, `desktop` or `dms`), then `apt upgrade` does it.
