@@ -36,6 +36,15 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.10.** In the rescue ISO, Manzolo Disks 0.6.0 and
+`manzolo-disk-clone` 2.14.0: a FAT, an exFAT or an XFS partition of data can
+be pasted into a free space smaller than it is. They cannot be made smaller,
+so a new filesystem is made there and the files are copied into it, then
+each is compared with its original; the marks hidden, system and read only
+are kept, the dates of creation are not. The copy of an NTFS into a smaller
+space now reads only what is in use. Tried on real disks, not yet from this
+ISO on a real PC. The other three ISOs have nothing new of ours.
+
 **New since 0.12.9.** In the rescue ISO, Manzolo Cooling 0.5.0: a page for
 the lights of a Corsair Lighting Node Pro and of a Corsair Commander Pro
 (effect, colours, speed, brightness), which appears only where there are
