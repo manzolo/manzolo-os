@@ -1,11 +1,17 @@
 #!/bin/sh
 # The desktop session, started by greetd (after the login window, or by
-# itself at boot when the login is automatic): niri with DankMaterialShell.
-# On a real PC the graphics driver may still be loading its firmware at the
-# first login (nouveau takes seconds): until then there is only the boot
-# frame buffer, with no render node, and niri cannot start. Wait for one,
-# and try a second time if the first start fails anyway. If it still fails,
-# greetd shows the login window again; the reason is in the journal.
+# itself at boot when the login is automatic): niri with DankMaterialShell
+# (distro-session-dms), and labwc, which draws without the video card, where
+# that one has no picture:
+#   - no 3D driver (no render node; on a real PC the driver may still be
+#     loading its firmware at the first login, nouveau takes seconds: it is
+#     waited for), or niri that fails, or that starts without a screen: it
+#     does not end then, it goes on with nothing to show;
+#   - "safe graphics" in the boot menu of the rescue ISO (nomodeset,
+#     distro.safe): the kernel has only the frame buffer of the firmware, and
+#     Debian's no driver that makes a Wayland screen of it. Xorg can use it:
+#     labwc is a window of it, as large as the screen (labwc/autostart).
+# The reason is in the journal (journalctl -t distro-session).
 # A system nobody installed asks its first questions before the first desktop
 # (keyboard, time zone, password): distro-first-run-session. Then the
 # keyboard is the chosen one.
@@ -13,12 +19,63 @@ if [ -e /etc/distro/first-run ]; then
     /usr/local/bin/distro-first-run-session
     [ -r /etc/profile.d/keyboard.sh ] && . /etc/profile.d/keyboard.sh
 fi
-for _ in $(seq 30); do
-    ls /dev/dri/renderD* >/dev/null 2>&1 && break
-    sleep 0.5
-done
-niri-session || { sleep 3; niri-session; } || {
-    echo "niri could not start: it needs working 3D graphics (journalctl --user -b -u niri)" >&2
-    systemd-cat -t distro-session echo "niri could not start: it needs working 3D graphics"
-    exit 1
+say() { systemd-cat -t distro-session echo "$1"; echo "$1" >&2; }
+dri() { ls /dev/dri/$1 >/dev/null 2>&1; }
+
+blind="$XDG_RUNTIME_DIR/niri-has-no-screen"
+watch_niri() {
+    for _ in $(seq 40); do
+        sleep 0.5
+        socket=$(ls "$XDG_RUNTIME_DIR"/niri.*.sock 2>/dev/null | head -n 1)
+        [ -n "$socket" ] || continue
+        case "$(NIRI_SOCKET=$socket niri msg --json outputs 2>/dev/null)" in ''|'{}') ;; *) return ;; esac
+    done
+    [ -n "$socket" ] || return
+    touch "$blind"
+    NIRI_SOCKET=$socket niri msg action quit --skip-confirmation
 }
+
+if grep -qw distro.safe /proc/cmdline; then
+    why="safe graphics was asked for"
+else
+    for _ in $(seq 30); do dri 'renderD*' && break; sleep 0.5; done
+    if dri 'renderD*'; then
+        rm -f "$blind"
+        watch_niri &
+        /usr/local/bin/distro-session-dms && [ ! -e "$blind" ] && exit 0
+        systemctl --user stop graphical-session.target
+        why="niri could not start, or has no screen (journalctl --user -b -u niri)"
+    else
+        why="no 3D driver for this video card"
+    fi
+fi
+command -v labwc >/dev/null || { say "$why, and there is no desktop without 3D here"; exit 1; }
+say "$why: the safe desktop instead"
+
+[ -r /etc/profile.d/keyboard.sh ] && . /etc/profile.d/keyboard.sh
+export WLR_RENDERER=pixman DISTRO_SAFE=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24 XDG_CURRENT_DESKTOP=labwc:wlroots
+set -a
+[ -r /usr/lib/environment.d/60-distro.conf ] && . /usr/lib/environment.d/60-distro.conf
+set +a
+# The words of the right click, in the language of now.
+folder="$XDG_RUNTIME_DIR/labwc-safe"
+mkdir -p "$folder"
+cp /etc/distro/labwc/* "$folder/"
+case "${LANG:-}" in
+    it*) set -- Soccorso Terminale File Editor Browser Riavvia Spegni Esci ;;
+    *) set -- Rescue Terminal Files Editor Browser Restart "Power off" "Log out" ;;
+esac
+sed -i -e "s/@RESCUE@/$1/" -e "s/@TERMINAL@/$2/" -e "s/@FILES@/$3/" -e "s/@EDITOR@/$4/" -e "s/@BROWSER@/$5/" \
+    -e "s/@REBOOT@/$6/" -e "s/@POWEROFF@/$7/" -e "s/@LOGOUT@/$8/" "$folder/menu.xml"
+dri 'card*' && exec labwc -C "$folder"
+
+command -v Xorg >/dev/null && sudo -n true 2>/dev/null || { say "no screen of the kernel (/dev/dri), and no Xorg to make one"; exit 1; }
+say "no screen of the kernel (/dev/dri): labwc inside Xorg"
+# what an Xorg of before left there would look like this one, ready
+sudo rm -f /tmp/.X0-lock /tmp/.X11-unix/X0
+# as root, for the frame buffer; no network, and nobody else is on this PC
+# shellcheck disable=SC2024  # the log is the user's
+sudo Xorg :0 "vt${XDG_VTNR:-1}" -keeptty -nolisten tcp -ac -s 0 -dpms >"$XDG_RUNTIME_DIR/xorg.log" 2>&1 &
+for _ in $(seq 40); do [ -S /tmp/.X11-unix/X0 ] && break; sleep 0.25; done
+DISPLAY=:0 WLR_BACKENDS=x11 labwc -C "$folder"
+sudo pkill -x Xorg

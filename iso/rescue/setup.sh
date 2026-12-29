@@ -70,9 +70,9 @@ done
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 grep -q distro-rescue /usr/share/icons/hicolor/icon-theme.cache
 
-# 3. The desktop that needs no 3D.
-mv /usr/local/bin/distro-session /usr/local/bin/distro-session-dms
-install -m 755 "$here/distro-session" /usr/local/bin/distro-session
+# 3. The desktop that needs no 3D: the one of the dms profile (its
+#    distro-session), with the window of the tools and their menu.
+grep -q 'labwc -C' /usr/local/bin/distro-session
 cp "$here"/labwc/* /etc/distro/labwc/
 
 # The menus of the tools (dialog, whiptail): without emoji on the console,

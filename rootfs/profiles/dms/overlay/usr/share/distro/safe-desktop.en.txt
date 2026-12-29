@@ -1,0 +1,15 @@
+This is the simple desktop of Manzolo OS.
+
+The full one (niri with DankMaterialShell) needs 3D graphics, and this
+video card has none that the system can use: an old or unusual card, a
+driver that is missing, or a virtual machine without 3D.
+
+Everything is here all the same:
+
+  right click on the background    the programs, restart, power off
+  Super + T                        a terminal
+  Super + E                        the files
+  Super + B                        the browser
+  Super + Q                        close a window
+
+Why the full desktop did not start:   journalctl -t distro-session -b

@@ -48,9 +48,10 @@ jobs:
             | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           scripts/iso-test.sh out/${{ matrix.profile }}/iso/*.iso
-          # dms wants 3D on its screen, and there is none here: its login
-          # window is tried on the author's PC.
-          NO_SCREEN=${{ matrix.profile == 'dms' && '1' || '' }} \
+          # dms wants 3D on its screen, and there is none here: after the
+          # login window comes its desktop without 3D. niri is tried on the
+          # author's PC.
+          NO_3D=1 \
             scripts/install-test.sh out/${{ matrix.profile }}/iso/*.iso
 
       - name: The package of our own files

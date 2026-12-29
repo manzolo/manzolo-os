@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Right click on the desktop. The words: distro-session. -->
+<openbox_menu>
+  <menu id="root-menu" label="">
+    <item label="@TERMINAL@"><action name="Execute" command="ptyxis" /></item>
+    <item label="@FILES@"><action name="Execute" command="manzolo-commander" /></item>
+    <item label="@EDITOR@"><action name="Execute" command="manzolo-notepad" /></item>
+    <item label="@BROWSER@"><action name="Execute" command="xdg-open https://" /></item>
+    <separator />
+    <item label="@LOGOUT@"><action name="Exit" /></item>
+    <item label="@REBOOT@"><action name="Execute" command="systemctl reboot" /></item>
+    <item label="@POWEROFF@"><action name="Execute" command="systemctl poweroff" /></item>
+  </menu>
+</openbox_menu>

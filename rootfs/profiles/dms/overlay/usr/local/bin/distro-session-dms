@@ -1,0 +1,5 @@
+#!/bin/sh
+# The desktop of this profile: niri with DankMaterialShell. distro-session
+# starts it where the video card has 3D. A second try if the first start
+# fails: on a real PC the driver may not be ready at the first.
+niri-session || { sleep 3; niri-session; }

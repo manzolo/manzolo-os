@@ -1,0 +1,15 @@
+Questa è la scrivania semplice di Manzolo OS.
+
+Quella completa (niri con DankMaterialShell) ha bisogno della grafica 3D, e
+questa scheda video non ne ha una che il sistema possa usare: una scheda
+vecchia o insolita, un driver che manca, o una macchina virtuale senza 3D.
+
+C'è tutto lo stesso:
+
+  tasto destro sullo sfondo    i programmi, riavvia, spegni
+  Super + T                    un terminale
+  Super + E                    i file
+  Super + B                    il browser
+  Super + Q                    chiude una finestra
+
+Perché la scrivania completa non è partita:   journalctl -t distro-session -b

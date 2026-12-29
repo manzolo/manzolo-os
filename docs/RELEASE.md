@@ -3,7 +3,7 @@ you can read in the repository is what is inside.
 
 | File | What it is |
 |------|------------|
-| `manzolo-dms-*.iso` | niri + DankMaterialShell; needs working 3D graphics |
+| `manzolo-dms-*.iso` | niri + DankMaterialShell; without 3D graphics, a simple desktop in its place |
 | `manzolo-rescue-*.iso` | the desktop of `dms` with the tools for a PC that does not start; it is not to be installed |
 | `*.packages.tsv` | the packages of each ISO: name, version, source package |
 | `manzolo-*-sources.tar.00`, `.01`, ... | the source code of those packages (about 4 GB: only for who wants it) |
@@ -32,6 +32,20 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 **Keep the stick.** If an installed system does not start any more, start
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
+
+**New since 0.12.12.** Two ISOs instead of four: `manzolo-shell` and
+`manzolo-desktop` are no longer built. The rescue ISO has a console and a
+desktop that needs no 3D, and now so does `dms`: on a video card that niri
+cannot use (no 3D driver, or no screen for it) a simple desktop takes its
+place, with a wallpaper, the programs under the right button and a note that
+says why. Who installed `shell` or `desktop` keeps what they have; their
+packages get no more updates. In the rescue ISO, Manzolo Disks 3.4.0 (the
+disks shown as they are read, "Information" on a disk or a partition with a
+double click, partitions with no filesystem told for what they are, packages
+for Fedora and Arch tried) and Manzolo Cooling 0.5.6 (a card that does not
+answer no longer raises the other fans). Tried in virtual machines: the
+desktop without 3D after an installation, and the rescue ISO in its five ways
+without 3D. Not yet on a real PC.
 
 **New since 0.12.11.** In the rescue ISO, Manzolo Disks and
 `manzolo-disk-clone` 3.0.0: the window and the tool it drives now live in one

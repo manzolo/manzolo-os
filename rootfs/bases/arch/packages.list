@@ -110,3 +110,9 @@ power-profiles-daemon
 # Flathub (here it shows the Flatpak ones; the system is pacman's).
 gnome-software
 flatpak
+
+# the desktop without 3D (distro-session); not the Xorg under it, which only
+# the rescue ISO asks for
+labwc
+swaybg
+wlr-randr

@@ -78,12 +78,6 @@ less
 nano
 tmux
 
-# the desktop for a video card that niri cannot use: labwc draws without 3D
-labwc
+# the terminal of the desktop without 3D (labwc and what it needs are in the
+# dms profile): light, and it draws without the video card
 foot
-swaybg
-# and where the kernel has no screen for it (nomodeset), Xorg under it: 7 MB
-xserver-xorg-core
-xserver-xorg-video-fbdev
-xserver-xorg-input-libinput
-wlr-randr

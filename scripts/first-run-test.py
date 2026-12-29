@@ -72,7 +72,7 @@ class Machine:
     def __init__(self):
         if os.path.exists(mon):
             os.unlink(mon)
-        screen = ["-vga", "none", "-device", "virtio-vga", "-display", "none"] if no_3d else \
+        screen = ["-vga", "std", "-display", "none"] if no_3d else \
                  ["-vga", "none", "-device", "virtio-vga-gl", "-display", "egl-headless"]
         qemu = ["qemu-system-x86_64", "-machine", "q35,accel=kvm", "-cpu", "host", "-smp", "4", "-m", "4096",
                 "-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd",
@@ -204,7 +204,9 @@ try:
     asked = m.prompt()
     check(m.logged and not asked, "the disk starts, as it was built")
     needs_3d = m.sh("grep -q niri /usr/local/bin/distro-session && echo yes") == "yes"
-    look_for_desktop = not (needs_3d and no_3d)
+    # without 3D the desktop that needs none takes the place of niri
+    look_for_desktop = True
+    wanted = "niri" if needs_3d and not no_3d else "labwc"
     got = until(m, window, "--keyboard", 90)
     check(got.endswith("--keyboard it"), "the window of the first choices is on the screen, with the keyboard of the build")
     time.sleep(2)
@@ -264,9 +266,9 @@ try:
     check(auto == ("1" if keep else "0"), "the automatic login is " + ("kept" if keep else "gone"))
     check(m.last(sudo + "ls /etc/sudoers.d | grep -c distro") == "0", "nothing of the first start is left for sudo")
     if look_for_desktop:
-        got = until(m, desktop, "niri" if needs_3d else "labwc", 90)
-        check(got != "", "the desktop starts right after (%s)" % got)
-        if needs_3d:
+        got = until(m, desktop, wanted, 90)
+        check(wanted in got, "the desktop starts right after: %s (%s)" % (wanted, got or "none"))
+        if wanted == "niri":
             check("active" in until(m, "systemctl --user is-active dms", "active", 60), "with its shell")
     time.sleep(3)
     m.shot("first-run-3-after.png")
@@ -283,7 +285,7 @@ try:
     check(m.sh(window) == "", "no questions this time")
     if keep:
         if look_for_desktop:
-            check(until(m, desktop, "niri" if needs_3d else "labwc", 90) != "", "the desktop starts by itself")
+            check(wanted in until(m, desktop, wanted, 90), "the desktop starts by itself: " + wanted)
     else:
         check(until(m, "pgrep -x distro-greeter >/dev/null && echo up", "up", 90) == "up", "the login window is on the screen")
         check(m.sh(desktop) == "", "and no desktop")
@@ -296,7 +298,7 @@ try:
         got = until(m, seat, USER + " wayland", 60)
         check(USER + " wayland" in got, "the same keys open it: the login window has that keyboard")
         if look_for_desktop:
-            check(until(m, desktop, "niri" if needs_3d else "labwc", 90) != "", "and the desktop starts")
+            check(wanted in until(m, desktop, wanted, 90), "and the desktop starts: " + wanted)
     time.sleep(3)
     m.shot("first-run-5-second-start.png")
     check(m.off(password), "the PC switches off")

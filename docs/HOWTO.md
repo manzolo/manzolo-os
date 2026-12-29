@@ -523,7 +523,7 @@ and checks that labwc, or niri, came up in a Wayland session of the user.
 - the stable `dms` package could not be installed on Debian 13 on 2026-12-19
   (it depends on `libdux-qt-runtime0`, which those repositories do not carry
   for Debian 13), so the profile uses the development build, `dms-git`;
-- greetd starts `distro-session`, which runs `niri-session`; a link in
+- greetd starts `distro-session`, which runs `niri-session` (through `distro-session-dms`; where there is no 3D, labwc: see the rescue ISO); a link in
   `~/.config/systemd/user/niri.service.wants/` starts DMS with it;
 - `~/.config/niri/config.kdl` is a short configuration of ours: keyboard
   layout from `distro.conf`, `Mod+T` terminal, `Mod+Space` launcher, and a
@@ -927,7 +927,7 @@ array to ignore, and the build looks into the initramfs.
 
 **When there is no picture.** niri wants a 3D driver, and does not end
 without one: it goes on with no screen, and the PC stays black. So the
-session (`iso/rescue/distro-session`) looks, and falls back by itself:
+session (`distro-session` of the `dms` profile, which the rescue ISO takes as it is, with its own `labwc/` files) looks, and falls back by itself:
 
 | Entry of the boot menu | What draws |
 |---|---|

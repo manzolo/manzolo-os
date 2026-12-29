@@ -52,6 +52,7 @@ sudo distro-install --disk /dev/vda --expect-id 1_other_disk --password-file /tm
 sudo systemd-run --quiet --unit=first-install sh -c "distro-install --disk /dev/vda --hostname testbox --password-file /tmp/pw --yes > /tmp/install.log 2>&1; echo INSTALLED=\$? > /tmp/installed"
 sleep 5; sudo distro-install --disk /dev/vdb --password-file /tmp/pw --yes 2>&1 | grep -q "another distro-install is running" && echo SECOND=refused
 while [ ! -s /tmp/installed ]; do sleep 2; done; cat /tmp/installed
+for i in 1 2 3 4 5 6 7 8 9 10; do grep -q "==> Done" /var/log/distro-install.log && break; sleep 1; done
 grep -q "==> Done" /var/log/distro-install.log && echo LOG=kept
 tail -n 15 /tmp/install.log'
 timeout 900 python3 "$here/scripts/serial-run.py" "$work/install.log" "$(one_line "$install")" -- \
@@ -108,6 +109,11 @@ if [[ $fail = 0 && -z ${NO_SCREEN:-} ]] && grep -a -q '^GRAPHICAL-PROFILE' <(tr 
     desktop=labwc display=none vga=virtio-vga
     if grep -a -q '^NEEDS-3D' <(tr -d '\r' < "$work/bios.log"); then
         desktop=niri display=egl-headless vga=virtio-vga-gl
+        # NO_3D=1: where the host has no 3D to lend (the Action), a card with
+        # no render node at all, and the desktop without 3D must take the
+        # place of niri. (On virtio-vga without 3D niri starts all the same,
+        # drawn by the processor.)
+        [[ -z ${NO_3D:-} ]] || desktop=labwc display=none vga=VGA
     fi
     seat0='loginctl list-sessions --no-legend | while read s rest; do [ "$(loginctl show-session $s -p Seat --value)" = seat0 ] && loginctl show-session $s -p Name -p Type --value | tr "\n" " "; done'
     greeter="grep -q initial_session /etc/greetd/config.toml && echo AUTO=kept || echo AUTO=gone

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- The desktop without 3D (distro-session): labwc, a wallpaper, and the
+     programs under the right button. -->
+<labwc_config>
+  <theme><name>Distro</name><cornerRadius>8</cornerRadius></theme>
+  <keyboard>
+    <default />
+    <keybind key="W-t"><action name="Execute" command="ptyxis" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="ptyxis" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="xdg-open https://" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="manzolo-commander" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+  </keyboard>
+</labwc_config>

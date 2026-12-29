@@ -127,3 +127,14 @@ flatpak
 gnome-software-plugin-deb
 packagekit
 appstream
+
+# the desktop for a video card that niri cannot use (distro-session): labwc
+# draws without 3D
+labwc
+swaybg
+# and where the kernel has no screen for it (nomodeset, in the rescue ISO),
+# Xorg under it: 7 MB
+xserver-xorg-core
+xserver-xorg-video-fbdev
+xserver-xorg-input-libinput
+wlr-randr

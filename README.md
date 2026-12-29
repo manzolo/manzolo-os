@@ -6,7 +6,7 @@ the notes on how it is made, so that you can make your own.
 
 ![The desktop with the terminal](docs/screenshots/dms-terminal.png)
 
-A personal project, still on its way to 1.0. Now at **0.12.12**; until 0.11
+A personal project, still on its way to 1.0. Now at **0.13.0**; until 0.11
 it was called Manzolo Distro, and its packages still are.
 
 ## Try it
@@ -19,7 +19,9 @@ stand on Debian; Secure Boot must be off.
 
 It is niri with DankMaterialShell, the one in the picture: 1.9 GB on disk,
 ready about 10 s after the kernel starts (in QEMU). It needs working 3D
-graphics.
+graphics; where there is none (an old video card, a virtual machine without
+3D) a simple desktop takes its place: a wallpaper, the programs under the
+right button.
 
 Until 0.12 there were two more ISOs, `shell` (a console) and `desktop`
 (labwc, the light one). They are no longer built for the releases: the rescue
