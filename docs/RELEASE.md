@@ -36,6 +36,17 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New since 0.12.11.** In the rescue ISO, Manzolo Disks and
+`manzolo-disk-clone` 3.0.0: the window and the tool it drives now live in one
+repository and carry one number, and the window asks for the tool of its own
+version. Nothing changes in what they do. Before this they were tried on two
+real disks: partitions of seven kinds pasted into smaller spaces and back,
+and two installed systems, one UEFI and one BIOS, written on a disk, copied
+on the other, put in an image and started each time. Manzolo Cooling 0.5.4:
+one bar for the speed of a fan, a tab for each device of lights, the
+brightness of the lights of the memory. Not yet tried from this ISO on a real
+PC. The other three ISOs have nothing new of ours.
+
 **New since 0.12.10.** In the rescue ISO, Manzolo Disks 0.6.0 and
 `manzolo-disk-clone` 2.14.0: a FAT, an exFAT or an XFS partition of data can
 be pasted into a free space smaller than it is. They cannot be made smaller,
