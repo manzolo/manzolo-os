@@ -33,19 +33,19 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
-**New since 0.12.12.** Two ISOs instead of four: `manzolo-shell` and
+**New since 0.12.12.** (0.13.0 was made and tried, never published.) Two ISOs instead of four: `manzolo-shell` and
 `manzolo-desktop` are no longer built. The rescue ISO has a console and a
 desktop that needs no 3D, and now so does `dms`: on a video card that niri
 cannot use (no 3D driver, or no screen for it) a simple desktop takes its
 place, with a wallpaper, the programs under the right button and a note that
 says why. Who installed `shell` or `desktop` keeps what they have; their
-packages get no more updates. In the rescue ISO, Manzolo Disks 3.4.0 (the
+packages get no more updates. In the rescue ISO, Manzolo Disks 3.5.0 (the
 disks shown as they are read, "Information" on a disk or a partition with a
-double click, partitions with no filesystem told for what they are, packages
-for Fedora and Arch tried) and Manzolo Cooling 0.5.6 (a card that does not
-answer no longer raises the other fans). Tried in virtual machines: the
-desktop without 3D after an installation, and the rescue ISO in its five ways
-without 3D. Not yet on a real PC.
+double click, the size of a new partition with the mouse, partitions with no
+filesystem told for what they are, packages for Fedora and Arch tried) and Manzolo Cooling 0.5.6 (a card that does not
+answer no longer raises the other fans). Tried in virtual machines: an
+installation with 3D (niri) and without (the simple desktop), and the rescue
+ISO in its eight ways.
 
 **New since 0.12.11.** In the rescue ISO, Manzolo Disks and
 `manzolo-disk-clone` 3.0.0: the window and the tool it drives now live in one

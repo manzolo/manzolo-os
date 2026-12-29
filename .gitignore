@@ -1,3 +1,4 @@
 out/
 distro.local.conf
 __pycache__/
+iso/rescue/local-debs/

@@ -5,6 +5,13 @@ set -eu
 here=/tmp/rescue
 share=/usr/share/distro/rescue
 
+# 0. For a trial on the author's PC: packages of ours newer than the ones in
+#    the repository, put in iso/rescue/local-debs/ (not in git). A release is
+#    made by the Action, where that folder is not there.
+if ls "$here"/local-debs/*.deb >/dev/null 2>&1; then
+    dpkg -i "$here"/local-debs/*.deb
+fi
+
 # 1. The menu.
 mkdir -p "$share" /etc/distro/labwc
 cp -r "$here/tools.tsv" "$here/hints" "$share/"
