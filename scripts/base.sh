@@ -1,7 +1,7 @@
 # Read by the other scripts: which system is underneath (BASE) and which
 # profile. Debian is the default and has every profile; Ubuntu and Arch have
 # the "dms" one, as a disk file for Ventoy (make vhd).
-profile=${PROFILE:-shell}
+profile=${PROFILE:-dms}
 base=${BASE:-debian}
 [[ -d "$here/rootfs/profiles/$profile" ]] || { echo "unknown profile: $profile (see rootfs/profiles/)" >&2; exit 1; }
 flavour=$profile

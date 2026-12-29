@@ -3,8 +3,6 @@ you can read in the repository is what is inside.
 
 | File | What it is |
 |------|------------|
-| `manzolo-shell-*.iso` | text only, the smallest |
-| `manzolo-desktop-*.iso` | a light desktop (labwc + waybar) |
 | `manzolo-dms-*.iso` | niri + DankMaterialShell; needs working 3D graphics |
 | `manzolo-rescue-*.iso` | the desktop of `dms` with the tools for a PC that does not start; it is not to be installed |
 | `*.packages.tsv` | the packages of each ISO: name, version, source package |
@@ -26,9 +24,8 @@ Italian; English is the last entry of the boot menu, and a button in the
 window. If the PC has no 3D graphics a simpler desktop takes its place, and
 the boot menu has "safe graphics" and "text only".
 
-**Installing.** In the live system, the "Install to disk" icon (in the dock
-of `dms`, in the bar of `desktop`; `sudo distro-install` in a terminal, and
-in `shell`) copies it to a disk of the PC: the WHOLE disk is erased, after
+**Installing.** In the live system, the "Install to disk" icon (in the dock; `sudo distro-install`
+in a terminal) copies it to a disk of the PC: the WHOLE disk is erased, after
 you confirm. It asks for a name and a password, and the installed system
 starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 

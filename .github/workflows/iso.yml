@@ -1,7 +1,8 @@
-# On a tag v<version>: build the live ISO of every profile, start each in QEMU,
-# install it and update what was installed (BIOS and UEFI); build the rescue
-# ISO too, and start it on disks that must stay as they are. Only if all four
-# pass, the ISOs and the packages go to the GitHub release of the tag, with
+# On a tag v<version>: build the live ISO (the `dms` profile: `shell` and
+# `desktop` are still in the tree, and are no longer published), start it in
+# QEMU, install it and update what was installed (BIOS and UEFI); build the
+# rescue ISO too, and start it on disks that must stay as they are. Only if
+# both pass, the ISOs and the packages go to the GitHub release of the tag, with
 # the list of the packages of each ISO and the source code of all of them.
 # The ISO that people download is the one built here, from the public code.
 name: iso
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [shell, desktop, dms]
+        profile: [dms]
     steps:
       - uses: actions/checkout@v7
 
@@ -149,15 +150,15 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: files
-          pattern: '{shell,desktop,dms,rescue,sources,packages-*}'
+          pattern: '{dms,rescue,sources,packages-*}'
           merge-multiple: true
       - name: All of them, or none
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(find files -name '*.iso' | wc -l)" = 4
-          test "$(find files -name '*.deb' | wc -l)" = 3
-          test "$(find files -name '*.packages.tsv' | wc -l)" = 4
+          test "$(find files -name '*.iso' | wc -l)" = 2
+          test "$(find files -name '*.deb' | wc -l)" = 1
+          test "$(find files -name '*.packages.tsv' | wc -l)" = 2
           test "$(find files -name '*-sources.tar.[0-9]*' | wc -l)" -ge 1
           (cd files && sha256sum -c ./*.sha256)
           gh release create "$GITHUB_REF_NAME" --title "Manzolo OS ${GITHUB_REF_NAME#v}" \

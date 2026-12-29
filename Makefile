@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 # Which flavour to build and boot: a directory under rootfs/profiles/.
-PROFILE ?= shell
+PROFILE ?= dms
 export PROFILE
 # And what is underneath: debian, or (for dms) ubuntu or arch.
 BASE ?= debian
@@ -10,7 +10,7 @@ export BASE
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
 
-build: ## Build out/$(PROFILE)/: disk.img, vmlinuz, initrd.img (PROFILE=shell)
+build: ## Build out/$(PROFILE)/: disk.img, vmlinuz, initrd.img (PROFILE=dms)
 	@scripts/build.sh
 
 run: ## Boot the image in QEMU on this terminal (quit: poweroff, or Ctrl-A X)

@@ -1124,9 +1124,9 @@ were on `main` and on the author's disk while the last release was still
        git push origin main
        git tag "v$(cat VERSION)" && git push origin "v$(cat VERSION)"
 
-5. **Wait for the Action** (`gh run watch`). Three profiles and the rescue
+5. **Wait for the Action** (`gh run watch`). The `dms` ISO and the rescue
    ISO green, the sources downloaded, or no release at all. Then look at
-   it: four ISOs, four `.sha256`, four `.packages.tsv`, three packages, and
+   it: two ISOs, two `.sha256`, two `.packages.tsv`, one package, and
    the `-sources.tar` pieces with their `.sha256`.
 
        gh release view "v$(cat VERSION)"

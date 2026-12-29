@@ -12,7 +12,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 . "$here/distro.conf"
 [[ -f "$here/distro.local.conf" ]] && . "$here/distro.local.conf"
-profile=${PROFILE:-shell}
+profile=${PROFILE:-dms}
 out="$here/out/$profile"
 name="$DISTRO_ID-distro-$profile"
 needs_3d=no

@@ -17,15 +17,16 @@ to a USB stick or put it on a Ventoy disk. Nothing touches the PC until you
 choose "Install to disk", which erases the whole disk you pick. The ISOs
 stand on Debian; Secure Boot must be off.
 
-| Profile | What you get | On disk | Ready after |
-|---|---|---|---|
-| `shell` | a console | 426 MB | about 2.7 s |
-| `desktop` | labwc, a bar, a terminal and Firefox: the light one | 1.6 GB | about 3.9 s |
-| `dms` | niri with DankMaterialShell: the one in the picture | 1.9 GB | about 10 s |
+It is niri with DankMaterialShell, the one in the picture: 1.9 GB on disk,
+ready about 10 s after the kernel starts (in QEMU). It needs working 3D
+graphics.
 
-(In QEMU, from the start of the kernel to a usable session.)
+Until 0.12 there were two more ISOs, `shell` (a console) and `desktop`
+(labwc, the light one). They are no longer built for the releases: the rescue
+ISO has a console and a desktop without 3D. Their profiles are still in the
+tree (`make build PROFILE=shell`), and are no longer tried at every release.
 
-**For a PC that does not start** there is a fourth ISO, `manzolo-rescue`:
+**For a PC that does not start** there is a second ISO, `manzolo-rescue`:
 the `dms` desktop with the tools to look at disks, copy them, enter an
 installed system, get files back. It leaves the disks alone until you choose,
 speaks Italian and English, and works without 3D, or with no desktop at all.
@@ -96,7 +97,7 @@ source code. The rescue ISO also has `hfsprogs` (for the disks of a Mac), from
 | File | What it is |
 |---|---|
 | `manzolo-<profile>-<version>.packages.tsv` | every package of that ISO: name, version, the source package it was built from and its version (more than one row where other sources are built into it, as for the kernel) |
-| `manzolo-<version>-sources.tar.00`, `.01`, ... | the source packages of all four ISOs, at those versions, as Debian and DankLinux published them (about 4 GB) |
+| `manzolo-<version>-sources.tar.00`, `.01`, ... | the source packages of both ISOs, at those versions, as Debian and DankLinux published them (about 4 GB) |
 
     sha256sum -c manzolo-*-sources.tar.sha256
     cat manzolo-*-sources.tar.[0-9]* | tar -x
