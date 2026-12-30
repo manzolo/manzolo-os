@@ -6,8 +6,8 @@
 # source package of every one, at that very version: from Debian (or from
 # snapshot.debian.org, when Debian has a newer one by now), and from the
 # repositories of the dms profile. The lists name also the sources that are
-# built into a package without being its own (Built-Using). The author's own packages are left out:
-# they are scripts and programs under MIT, in his public repositories.
+# built into a package without being its own (Built-Using). The author's own packages are left out,
+# the ones named in scripts/own-sources.tsv and no other: programs under MIT, in his public repositories.
 # One source that cannot be found, and there is no archive: a release goes
 # out with all its sources or does not go out.
 #
@@ -35,7 +35,7 @@ mkdir -p "$out"
 rm -f "$out/$name".tar.*
 
 docker run --rm -i \
-    -v "$work:/lists:ro" -v "$out:/out" \
+    -v "$work:/lists:ro" -v "$out:/out" -v "$here/scripts/own-sources.tsv:/own-sources.tsv:ro" \
     -v "$here/rootfs/base/apt:/apt/own:ro" -v "$here/rootfs/profiles/dms/apt:/apt/dms:ro" \
     -e NAME="$name" -e DISTRO_NAME="$DISTRO_NAME" -e VERSION="$version" \
     -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
@@ -56,7 +56,6 @@ cp /apt/own/*.sources /etc/apt/sources.list.d/
 for file in /apt/dms/*.sources; do
     sed 's/^Types: deb$/Types: deb-src/' "$file" > "/etc/apt/sources.list.d/$(basename "$file")"
 done
-own=$(sed -n 's|^URIs: *https\?://\([^/]*\).*|\1|p' /apt/own/*.sources | head -n 1)
 apt-get update -qq
 
 # An older version, from Debian's archive of everything it ever published. The
@@ -78,12 +77,15 @@ from_snapshot() { # from_snapshot SOURCE VERSION
 
 rm -rf /out/src && mkdir /out/src && cd /out/src
 cut -f3,4 /lists/*.tsv | sort -u > /tmp/sources
-: > /tmp/own; : > /tmp/missing; : > /tmp/old
+: > /tmp/own; : > /tmp/own.txt; : > /tmp/missing; : > /tmp/old
 while IFS="$tab" read -r source version; do
     if apt-get source --download-only -qq "$source=$version" >/dev/null 2>&1; then
         :
-    elif apt-cache madison "$source" | grep -qF "$own"; then
-        echo "$source $version" >> /tmp/own
+    elif row=$(grep -v '^#' /own-sources.tsv | grep "^$source$tab"); then
+        # Left out by name (own-sources.tsv), never because of where it was found.
+        echo "$row" | { IFS="$tab" read -r _ licence repository revision
+            echo "$source $version" >> /tmp/own
+            echo "$source $version: $licence; $repository ($(echo "$revision" | sed "s/{}/$version/"))" >> /tmp/own.txt; }
     elif from_snapshot "$source" "$version"; then
         echo "$source $version" >> /tmp/old
     else
@@ -107,12 +109,11 @@ is in the .packages.tsv file next to each ISO (package, version, source,
 version of the source). The firmware of Debian's non-free-firmware section is
 here as its makers give it: for most of it, without source code.
 
-Not here, because they are the author's own, under the MIT license, and
-their source is public (https://github.com/manzolo: BashCollection,
-manzolo-commander, manzolo-notepad, manzolo-disks, manzolo-cooling,
-manzolo-os):
+Not here: the author's own programs. Each is under the MIT licence, which
+does not ask for the source to come with the program, and its source is
+public, at the revision named:
 
-$(sed 's/^/  /' /tmp/own)
+$(sed 's/^/  /' /tmp/own.txt)
 END
 # Counted again, from the files: a source for every row, but the author's.
 while IFS="$tab" read -r source version; do

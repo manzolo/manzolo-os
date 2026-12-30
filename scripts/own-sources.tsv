@@ -1,0 +1,24 @@
+# The source packages that scripts/sources.sh leaves out of the archive of a
+# release, and why it may: each is the author's own program, whole, under the
+# MIT licence (read in the LICENSE of its repository, 2026-12-30), with its
+# source public. MIT does not ask for the source to travel with the binary.
+# A package is left out only if its name is here: a source that cannot be
+# downloaded and is not in this list stops the release, whoever's repository
+# it came from. To add a row, read the licence of everything the package
+# holds: one that carries somebody else's code under GPL or LGPL does not
+# belong here, its source goes in the archive.
+#
+# source package	licence	repository	revision of a version ({} is the version)
+manzolo-distro-dms	MIT (its GTK theme: LGPL, made here from GTK's, which is in the archive)	https://github.com/manzolo/manzolo-os	tag v{}
+manzolo-commander	MIT	https://github.com/manzolo/manzolo-commander	tag v{}
+manzolo-notepad	MIT	https://github.com/manzolo/manzolo-notepad	tag v{}
+manzolo-disks	MIT	https://github.com/manzolo/manzolo-disks	tag v{}
+manzolo-disk-clone	MIT	https://github.com/manzolo/manzolo-disks	tag v{}
+manzolo-cooling	MIT	https://github.com/manzolo/manzolo-cooling	no tags: the commit that names {}
+manzolo-app	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+manzolo-chroot	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+manzolo-dialog	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+share-manager	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+ssh-manager	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+usb-boot-test	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script
+vm-disk-manager	MIT	https://github.com/manzolo/BashCollection	no tags: PKG_VERSION {} in the script

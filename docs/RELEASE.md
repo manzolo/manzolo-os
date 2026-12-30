@@ -33,7 +33,7 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
-**New in 0.13.4.** Licence notices that were missing travel with the system, in `/usr/share/licenses`: those of the Rust libraries built into niri (478 of them, taken from the source package of the very version installed: `rootfs/base/rust-notices.sh`), and the text of the MIT licence for the author's tools whose package only named it. An ISO with niri and without those notices is not made.
+**New in 0.13.4.** Licence notices that were missing travel with the system, in `/usr/share/licenses`: those of the Rust libraries built into niri (478 of them, taken from the source package of the very version installed: `rootfs/base/rust-notices.sh`), and the text of the MIT licence for the author's tools whose package only named it. An ISO with niri and without those notices is not made. The source archive leaves out the author's own tools by name (`scripts/own-sources.tsv`), no longer by the repository a package comes from, and its `README.txt` says where the source of each one is. Manzolo Commander 0.33.1.
 
 **New in 0.13.3.** The ISOs and the Ventoy disks no longer carry a machine identity made while building, the same for every PC that started them: `/etc/machine-id` is empty, and each PC makes its own at the first start.
 
@@ -187,10 +187,12 @@ LGPL, MIT, BSD. In a running system the licence of a package is in
 `/usr/share/doc/<package>/copyright`; `LICENSES.txt` is in the root of each
 ISO. Not all of it is free software: the firmware and the microcode come from
 Debian's `non-free-firmware` section, most of it without source code, and the rescue ISO has `hfsprogs` from
-`non-free`. The source code of every package, at the version that is in the
+`non-free`. The source code of the packages, at the version that is in the
 ISOs, is in the `-sources.tar` files of this release, as Debian and DankLinux
-published it; the author's own programs are under MIT, in
-[his repositories](https://github.com/manzolo). To open the archive:
+published it. The author's own programs are not in it: they are under MIT, in
+[his repositories](https://github.com/manzolo), and the `README.txt` of the archive names each one
+with its version and where its source is (the list of what may be left out is
+`scripts/own-sources.tsv`: nothing else is). To open the archive:
 
     sha256sum -c manzolo-*-sources.tar.sha256
     cat manzolo-*-sources.tar.[0-9]* | tar -x

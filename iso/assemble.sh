@@ -165,7 +165,9 @@ but most have no source code, or a licence with more conditions.
 
 The source code. A published ISO has, in the same release it is downloaded
 from, the list of its packages (the .packages.tsv file with its name) and the
-source code of every one of them (the -sources.tar files):
+source code of every one of them (the -sources.tar files), but the author's
+own tools: those are under the MIT license, and the README.txt of the source
+archive names each one with where its source is.
 
     https://github.com/manzolo/manzolo-os/releases/tag/v$VERSION
 
