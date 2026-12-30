@@ -133,7 +133,7 @@ jobs:
           merge-multiple: true
       - name: Download them
         run: |
-          test "$(find lists -name '*.packages.tsv' | wc -l)" = 4
+          test "$(find lists -name '*.packages.tsv' | wc -l)" = 2
           scripts/sources.sh lists/*.packages.tsv
       - uses: actions/upload-artifact@v7
         with:
