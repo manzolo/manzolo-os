@@ -33,7 +33,7 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
-**New since 0.12.12.** (0.13.0 was made and tried, never published.) Two ISOs instead of four: `manzolo-shell` and
+**New since 0.12.12.** (0.13.0 and 0.13.1 were made and tried, never published.) Two ISOs instead of four: `manzolo-shell` and
 `manzolo-desktop` are no longer built. The rescue ISO has a console and a
 desktop that needs no 3D, and now so does `dms`: on a video card that niri
 cannot use (no 3D driver, or no screen for it) a simple desktop takes its
@@ -43,8 +43,8 @@ packages get no more updates. In the rescue ISO, Manzolo Disks 3.5.0 (the
 disks shown as they are read, "Information" on a disk or a partition with a
 double click, the size of a new partition with the mouse, partitions with no
 filesystem told for what they are, packages for Fedora and Arch tried) and Manzolo Cooling 0.5.6 (a card that does not
-answer no longer raises the other fans). Everywhere, Manzolo Notepad 0.24.3
-and Manzolo Commander 0.32.1. Tried in virtual machines: an installation with
+answer no longer raises the other fans). Everywhere, Manzolo Notepad 0.25.0
+(a terminal inside the window, with F4) and Manzolo Commander 0.32.1. Tried in virtual machines: an installation with
 3D (niri) and without (the simple desktop), the rescue ISO in its eight ways,
 and the disk files on Debian, Ubuntu and Arch.
 
