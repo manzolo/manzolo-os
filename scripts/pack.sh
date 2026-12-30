@@ -22,6 +22,12 @@ tar -x -C "$root" --anchored --exclude='./dev/*' --exclude='dev/*' -f -
 
 # What "docker export" leaves empty or docker-specific.
 rm -f "$root/.dockerenv" "$root/usr/sbin/policy-rc.d"
+# The identity of the machine is not ours to give: the build left one in
+# /etc/machine-id, and every PC started from the same ISO or disk had it.
+# Empty, systemd makes a new one at the first start (the installer already
+# did this for the installed system).
+: > "$root/etc/machine-id"
+rm -f "$root/var/lib/dbus/machine-id"
 echo "$DISTRO_HOSTNAME" > "$root/etc/hostname"
 cat > "$root/etc/hosts" <<EOF
 127.0.0.1 localhost

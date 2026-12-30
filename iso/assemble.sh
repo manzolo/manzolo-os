@@ -18,6 +18,12 @@ cp "$initrd" "$tree/live/initrd.img"
 # disk, and systemd would wait for it before giving up.
 echo "# live system: the root is the medium plus a layer in RAM" > "$root/etc/fstab"
 
+# One identity for every PC that starts the ISO: never again (see pack.sh).
+if [ -s "$root/etc/machine-id" ] || [ -e "$root/var/lib/dbus/machine-id" ]; then
+    echo "assemble: the system still has a machine-id" >&2
+    exit 1
+fi
+
 mksquashfs "$root" "$tree/live/filesystem.squashfs" -comp xz -noappend -quiet -e boot
 
 # console=ttyS0 first, tty0 last: the screen keeps the boot messages, and a

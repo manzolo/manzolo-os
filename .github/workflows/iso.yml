@@ -118,7 +118,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-  # The source code of every package of the four ISOs, at the versions that
+  # The source code of every package of the two ISOs, at the versions that
   # are in them: who gives out a program under the GPL gives out its source,
   # from the same place. One source missing, and there is no release.
   sources:
