@@ -120,10 +120,13 @@ The GTK theme (`Distro`, `Distro-Indigo`) is not MIT: the build makes it from
 Adwaita, the theme inside GTK, by changing its colours, and it stays under
 GTK's licence, the GNU LGPL.
 
-### The wallpaper
+### The wallpaper and the icon
 
 The wallpaper (`rootfs/branding/wallpaper.jpg`) is an AI-generated picture
-made from a family photo of the author as a child, the same used in
-[Manzolo PE](https://github.com/manzolo/manzolo-pe). Whatever rights the
-author holds in it are offered under the MIT licence; it is not a licence to
-the depicted person's identity. Replace the file to use your own.
+(OpenAI's image tool, in Codex) made from a family photo of the author as a
+child, the same used in [Manzolo PE](https://github.com/manzolo/manzolo-pe);
+the icon (`rootfs/branding/icon.png`) shows the same portrait. The photo was
+taken by a member of his family and is used here with the family's agreement.
+Whatever
+rights the author holds in them are offered under the MIT licence; it is not a
+licence to the depicted person's identity. Replace the files to use your own.
