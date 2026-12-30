@@ -179,6 +179,8 @@ class Machine:
             os.kill(self.pid, 15)
         except ProcessLookupError:
             pass
+        # what it was waiting for: systemd says it on the console
+        print("      the console, at the end:\n" + self.seen[-2500:].decode(errors="replace"), flush=True)
         return False
 
 

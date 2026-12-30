@@ -43,9 +43,10 @@ packages get no more updates. In the rescue ISO, Manzolo Disks 3.5.0 (the
 disks shown as they are read, "Information" on a disk or a partition with a
 double click, the size of a new partition with the mouse, partitions with no
 filesystem told for what they are, packages for Fedora and Arch tried) and Manzolo Cooling 0.5.6 (a card that does not
-answer no longer raises the other fans). Tried in virtual machines: an
-installation with 3D (niri) and without (the simple desktop), and the rescue
-ISO in its eight ways.
+answer no longer raises the other fans). Everywhere, Manzolo Notepad 0.24.3
+and Manzolo Commander 0.32.1. Tried in virtual machines: an installation with
+3D (niri) and without (the simple desktop), the rescue ISO in its eight ways,
+and the disk files on Debian, Ubuntu and Arch.
 
 **New since 0.12.11.** In the rescue ISO, Manzolo Disks and
 `manzolo-disk-clone` 3.0.0: the window and the tool it drives now live in one
