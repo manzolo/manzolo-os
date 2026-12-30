@@ -33,6 +33,8 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New in 0.13.4.** Licence notices that were missing travel with the system, in `/usr/share/licenses`: those of the Rust libraries built into niri (478 of them, taken from the source package of the very version installed: `rootfs/base/rust-notices.sh`), and the text of the MIT licence for the author's tools whose package only named it. An ISO with niri and without those notices is not made.
+
 **New in 0.13.3.** The ISOs and the Ventoy disks no longer carry a machine identity made while building, the same for every PC that started them: `/etc/machine-id` is empty, and each PC makes its own at the first start.
 
 **New since 0.12.12.** (0.13.0 and 0.13.1 were made and tried, never published.) Two ISOs instead of four: `manzolo-shell` and

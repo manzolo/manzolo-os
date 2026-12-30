@@ -73,6 +73,15 @@ fi
 #    and are only a choice made here (base/settings).
 apt-get install -y --no-install-recommends /tmp/package/*.deb
 cp -a /tmp/base/settings/. /
+# niri is one binary with some hundreds of Rust libraries inside, and its
+# package carries only niri's own licence: their notices go next to it, from
+# the source of that very version (base/rust-notices.sh). Where niri comes
+# from the repository of dms (Debian and Ubuntu here; Arch has its own package).
+dank=/etc/apt/sources.list.d/danklinux.sources
+if [ -e "$dank" ] && dpkg -s niri >/dev/null 2>&1 && apt-cache policy niri | grep -q AvengeMedia; then
+    /tmp/base/rust-notices.sh niri "$dank"
+    [ -s /usr/share/licenses/niri/THIRD-PARTY-NOTICES.txt ]
+fi
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 

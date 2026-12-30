@@ -24,6 +24,56 @@ if [ -s "$root/etc/machine-id" ] || [ -e "$root/var/lib/dbus/machine-id" ]; then
     exit 1
 fi
 
+# Some of the author's small packages (BashCollection, before 2026-12-27)
+# name their licence, MIT, without its text: MIT asks for the text to travel
+# with the program. Until their next version brings it, it is written here,
+# with their names. The image must also have the notices of what is inside
+# niri (rootfs/base/rust-notices.sh).
+short=""
+for file in "$root"/usr/share/doc/*/copyright; do
+    grep -q '^Source: https://github.com/manzolo/' "$file" || continue
+    grep -q 'Permission is hereby granted' "$file" || short="$short $(basename "$(dirname "$file")")"
+done
+if [ -n "$short" ]; then
+    mkdir -p "$root/usr/share/licenses/manzolo"
+    {
+        echo "These packages of this system are by Andrea Manzi (https://github.com/manzolo/BashCollection),"
+        echo "under the MIT licence. Their own /usr/share/doc/PACKAGE/copyright names the licence"
+        echo "without its text: this is the text."
+        echo
+        for package in $short; do echo "  $package"; done
+        echo
+        cat <<'MIT'
+MIT License
+
+Copyright (c) 2025-2026 Andrea Manzi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+MIT
+    } > "$root/usr/share/licenses/manzolo/MIT.txt"
+fi
+if [ -e "$root/usr/bin/niri" ] && grep -q '^Package: niri$' "$root/var/lib/dpkg/status" \
+    && [ ! -s "$root/usr/share/licenses/niri/THIRD-PARTY-NOTICES.txt" ]; then
+    echo "assemble: niri without the notices of the libraries inside it" >&2
+    exit 1
+fi
+
 mksquashfs "$root" "$tree/live/filesystem.squashfs" -comp xz -noappend -quiet -e boot
 
 # console=ttyS0 first, tty0 last: the screen keeps the boot messages, and a
@@ -105,7 +155,9 @@ $DISTRO_NAME $VERSION
 This is a Debian system with other programs added, and each program has its
 own licence: mostly the GNU GPL and LGPL, MIT, BSD, Apache and Mozilla ones.
 In the running system the licence of a package is in
-/usr/share/doc/PACKAGE/copyright, and "dpkg -l" lists the packages.
+/usr/share/doc/PACKAGE/copyright, and "dpkg -l" lists the packages; what a
+package leaves out is in /usr/share/licenses (the libraries inside niri,
+the text of the licence of some of the author's tools).
 
 Not all of it is free software: $nonfree packages come from Debian's non-free
 sections (firmware and microcode above all). They may be given to others,
