@@ -6,7 +6,7 @@ the notes on how it is made, so that you can make your own.
 
 ![The desktop with the terminal](docs/screenshots/dms-terminal.png)
 
-A personal project, still on its way to 1.0. Now at **0.13.5**; until 0.11
+A personal project, still on its way to 1.0. Now at **0.13.6**; until 0.11
 it was called Manzolo Distro, and its packages still are.
 
 ## Try it
