@@ -11,7 +11,8 @@ fi
 if [ -x /usr/local/bin/distro-install-gtk ] && [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
     exec /usr/local/bin/distro-install-gtk
 elif command -v ptyxis >/dev/null 2>&1; then
-    exec ptyxis --new-window -x "$0 --run"
+    # -s: an instance of its own, which does not bring back the terminals of the time before
+    exec ptyxis -s --new-window -x "$0 --run"
 elif command -v foot >/dev/null 2>&1; then
     exec foot "$0" --run
 else

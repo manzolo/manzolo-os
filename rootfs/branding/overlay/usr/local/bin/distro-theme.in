@@ -130,7 +130,8 @@ in_a_window() {
     if command -v foot > /dev/null; then
         exec setsid -f foot --app-id=distro-theme --title="@SAY_THEME@" --window-size-chars=76x12 "$@"
     fi
-    exec setsid -f ptyxis --new-window --title="@SAY_THEME@" -- "$@"
+    # -s: an instance of its own, which does not bring back the terminals of the time before
+    exec setsid -f ptyxis -s --new-window --title="@SAY_THEME@" -- "$@"
 }
 
 say() { case "$1" in orange) echo "@SAY_ORANGE@" ;; indigo) echo "@SAY_INDIGO@" ;; *) echo "$1" ;; esac; }

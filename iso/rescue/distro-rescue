@@ -97,7 +97,10 @@ case "${1:-}" in
         shift
         if [ "${1:-}" ] && grep -qP "^\Q$1\E\t[^\t]*\t(window|app)\t" "$share/tools.tsv"; then start "$1"
         elif [ -z "${1:-}" ] && distro-rescue-gtk; then :
-        elif [ -z "${DISTRO_SAFE:-}" ] && command -v ptyxis >/dev/null; then exec ptyxis --new-window -T "$(say Rescue Soccorso)" -x "$0 ${1:-}"
+        # -s, an instance of its own: opened as part of the user's terminal, ptyxis brought back
+        # the windows of the time before too, and the second tool opened came with an empty
+        # terminal beside it, which had the keyboard (seen on a real PC, 0.13.6)
+        elif [ -z "${DISTRO_SAFE:-}" ] && command -v ptyxis >/dev/null; then exec ptyxis -s --new-window -T "$(say Rescue Soccorso)" -x "$0 ${1:-}"
         else exec foot -W 100x30 "$0" "$@"; fi ;;
     '') menu ;;
     *) start "$1" ;;
