@@ -33,6 +33,8 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New in 0.13.5.** The packages of today, and Manzolo Commander 0.35.0 in place of 0.33.1: large icons for the one panel (Ctrl+I), a menu on the disks with Mount, Unmount, Eject and Power Off for a USB disk, the partitions of a disk gathered under its name, dates in words. Nothing else changed in the system: from 0.13.4 `apt upgrade` brings the same.
+
 **New in 0.13.4.** Licence notices that were missing travel with the system, in `/usr/share/licenses`: those of the Rust libraries built into niri (478 of them, taken from the source package of the very version installed: `rootfs/base/rust-notices.sh`), and the text of the MIT licence for the author's tools whose package only named it. An ISO with niri and without those notices is not made. The source archive leaves out the author's own tools by name (`scripts/own-sources.tsv`), no longer by the repository a package comes from, and its `README.txt` says where the source of each one is. Manzolo Commander 0.33.1.
 
 **New in 0.13.3.** The ISOs and the Ventoy disks no longer carry a machine identity made while building, the same for every PC that started them: `/etc/machine-id` is empty, and each PC makes its own at the first start.
