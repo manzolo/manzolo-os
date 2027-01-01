@@ -12,6 +12,7 @@
 manzolo-distro-dms	MIT (its GTK theme: LGPL, made here from GTK's, which is in the archive)	https://github.com/manzolo/manzolo-os	tag v{}
 manzolo-commander	MIT	https://github.com/manzolo/manzolo-commander	tag v{}
 manzolo-notepad	MIT	https://github.com/manzolo/manzolo-notepad	tag v{}
+manzolo-sysinfo	MIT	https://github.com/manzolo/manzolo-sysinfo	tag v{}
 manzolo-disks	MIT	https://github.com/manzolo/manzolo-disks	tag v{}
 manzolo-disk-clone	MIT	https://github.com/manzolo/manzolo-disks	tag v{}
 manzolo-cooling	MIT	https://github.com/manzolo/manzolo-cooling	no tags: the commit that names {}

@@ -173,6 +173,7 @@ for t in ssh-manager share-manager; do $t list >/dev/null 2>&1 || $t --help >/de
 for t in gparted testdisk photorec ddrescue smartctl chntpw dislocker memtester partclone.ntfs fsarchiver nmtui; do sudo sh -c "command -v $t" >/dev/null || bad="$bad $t"; done
 command -v manzolo-disks >/dev/null || bad="$bad manzolo-disks"
 command -v manzolo-cooling >/dev/null || bad="$bad manzolo-cooling"
+[ "$(manzolo-sysinfo --version)" = "manzolo-sysinfo $(dpkg-query -W -f='${Version}' manzolo-sysinfo)" ] && manzolo-sysinfo --report | grep -q . || bad="$bad manzolo-sysinfo"
 manzolo-dialog --functions | grep -q . || bad="$bad manzolo-dialog"
 echo "@@ tools=$bad"
 echo "@@ size=$(wlr-randr 2>/dev/null | sed -n 's/^ *\([0-9x]*\) px.*current.*/\1/p') $(sed -n 's/^[A-Z]:\([0-9]*x[0-9]*\).*/\1/p' /sys/class/graphics/fb0/modes)"

@@ -21,6 +21,7 @@ bitlocker	windows	shell	dialog-password-symbolic	Open a BitLocker disk (dislocke
 chntpw	windows	shell	avatar-default-symbolic	Password of a Windows account (chntpw)	Password di un account Windows (chntpw)	Empties that of a local account	Svuota quella di un account locale	chntpw
 vm-disk-manager	virtual	root	computer-symbolic	Disks of virtual machines	Dischi di macchine virtuali	Resize, mount, convert, compress	Ridimensiona, monta, converti, comprimi	vm-disk-manager
 usb-boot-test	virtual	root	media-removable-symbolic	Try a USB stick or an ISO in QEMU	Prova una chiavetta o una ISO in QEMU	Does it start? Without restarting this PC	Parte? Senza riavviare questo PC	usb-boot-test
+manzolo-sysinfo	computer	app	computer-symbolic	What this PC is made of (Manzolo System Info)	Com'è fatto questo PC (Manzolo System Info)	Processor, memory slots, video cards, disks, missing drivers	Processore, banchi di memoria, schede video, dischi, driver mancanti	manzolo-sysinfo
 manzolo-cooling	computer	app	power-profile-performance-symbolic	Temperatures and fans (Manzolo Cooling)	Temperature e ventole (Manzolo Cooling)	Processor, video card, disks; it only looks	Processore, scheda video, dischi; guarda soltanto	manzolo-cooling
 memory	computer	shell	applications-engineering-symbolic	Test memory and processor	Prova memoria e processore	Under load, with the temperatures	Sotto sforzo, con le temperature	memtester
 nmtui	computer	user	network-wireless-symbolic	Network and Wi-Fi	Rete e Wi-Fi	Join a network from the terminal	Collegati a una rete dal terminale	nmtui

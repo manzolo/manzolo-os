@@ -61,6 +61,10 @@ manzolo-notepad
 manzolo-commander
 gvfs
 udisks2
+# what the PC is made of, in a window: processor, memory slot by slot, video
+# cards, disks, the devices and the ones without a driver. The author's;
+# it only reads. 0.3 MB, and the lists of the names of the devices (hwdata)
+manzolo-sysinfo
 # its player for songs and videos in the preview, ~54 MB installed, 22 of
 # them iso-codes. libav is for mp4 (H.264, H.265, AAC), and brings the
 # library Firefox plays H.264 with: most videos of the web. 158 MB

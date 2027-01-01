@@ -6,7 +6,7 @@ the notes on how it is made, so that you can make your own.
 
 ![The desktop with the terminal](docs/screenshots/dms-terminal.png)
 
-A personal project, still on its way to 1.0. Now at **0.13.7**; until 0.11
+A personal project, still on its way to 1.0. Now at **0.13.8**; until 0.11
 it was called Manzolo Distro, and its packages still are.
 
 ## Try it
@@ -52,8 +52,9 @@ or [Italian](https://github.com/manzolo/manzolo-os/releases/download/videos-2/ma
   indigo.
 - The author's [Manzolo Commander](https://github.com/manzolo/manzolo-commander),
   a two-panel file manager, and
-  [Manzolo Notepad](https://github.com/manzolo/manzolo-notepad), in the
-  graphical profiles.
+  [Manzolo Notepad](https://github.com/manzolo/manzolo-notepad) and
+  [Manzolo System Info](https://github.com/manzolo/manzolo-sysinfo) (what
+  the PC is made of), in the graphical profiles.
 - Printers, scanners, Bluetooth, a firewall. On Debian and Ubuntu the
   security updates go in on their own; Arch is updated by hand.
 - A way back when something breaks: a guide (`distro-help`), and on Debian
@@ -108,7 +109,8 @@ The author's own packages are not in that archive: they are under MIT, and
 their source is public
 ([BashCollection](https://github.com/manzolo/BashCollection),
 [Manzolo Commander](https://github.com/manzolo/manzolo-commander),
-[Manzolo Notepad](https://github.com/manzolo/manzolo-notepad), this
+[Manzolo Notepad](https://github.com/manzolo/manzolo-notepad),
+[Manzolo System Info](https://github.com/manzolo/manzolo-sysinfo), this
 repository). The Action that makes the ISOs downloads the sources too
 (`scripts/sources.sh`), and without all of them there is no release.
 

@@ -1104,7 +1104,7 @@ were on `main` and on the author's disk while the last release was still
 1. **The number and the words.** `VERSION`; the version and the times in
    `README.md`; `docs/RELEASE.md`, which becomes the text of the release:
    what is new, and from which version one can update. For Arch, the last
-   Notepad and Commander in `rootfs/bases/arch/apps.list`.
+   Notepad, Commander and System Info in `rootfs/bases/arch/apps.list`.
 2. **Tests here**, for what the Action cannot do (it has no 3D and makes no
    disk files):
 
