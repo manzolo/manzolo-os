@@ -33,6 +33,8 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New in 0.13.7.** The packages of today, and Manzolo Commander 0.37.3 in place of 0.35.0: a terminal under the panels (F12); with one panel, the column at the side shows how full each disk is, keeps the partitions of a disk together under its name with a button that powers it off after asking, and has the wastebasket, which the right button empties. Nothing else changed in the system: from 0.13.6 `apt upgrade` brings the same.
+
 **New in 0.13.6.** For the rescue ISO: "Install other tools" (`manzolo-app` 2.2.0) no longer opens on an empty list. A live system starts without the package lists, so the panel says it and offers to download them (`apt-get update`); "Refresh the lists" stays in the panel. `ssh-manager` 2.9.2 gives up after 10 seconds on a host that does not answer, where ssh alone waits two minutes in silence. A tool opened a second time from the rescue menu no longer comes with an empty terminal beside it: the terminal brought back its windows of the time before, and now each tool has one of its own (the same for the installer, the theme and the password, in the installed system). The packages of today; from 0.13.5 `apt upgrade` brings the same.
 
 **New in 0.13.5.** The packages of today, and Manzolo Commander 0.35.0 in place of 0.33.1: large icons for the one panel (Ctrl+I), a menu on the disks with Mount, Unmount, Eject and Power Off for a USB disk, the partitions of a disk gathered under its name, dates in words. Nothing else changed in the system: from 0.13.4 `apt upgrade` brings the same.
