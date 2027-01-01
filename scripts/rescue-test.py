@@ -175,6 +175,8 @@ command -v manzolo-disks >/dev/null || bad="$bad manzolo-disks"
 command -v manzolo-cooling >/dev/null || bad="$bad manzolo-cooling"
 [ "$(manzolo-sysinfo --version)" = "manzolo-sysinfo $(dpkg-query -W -f='${Version}' manzolo-sysinfo)" ] && manzolo-sysinfo --report | grep -q . || bad="$bad manzolo-sysinfo"
 manzolo-dialog --functions | grep -q . || bad="$bad manzolo-dialog"
+printf '%s\n' '#!/bin/sh' 'echo "$@" > /tmp/asked' 'exit 1' > /tmp/dialog; chmod +x /tmp/dialog
+distro-rescue --list | grep -q '^manzolo-sysinfo-text' && sudo env MANZOLO_SYSINFO_DIALOG=/tmp/dialog manzolo-sysinfo --text && grep -qE 'Save report|Salva rapporto' /tmp/asked || bad="$bad manzolo-sysinfo-text"
 echo "@@ tools=$bad"
 echo "@@ size=$(wlr-randr 2>/dev/null | sed -n 's/^ *\([0-9x]*\) px.*current.*/\1/p') $(sed -n 's/^[A-Z]:\([0-9]*x[0-9]*\).*/\1/p' /sys/class/graphics/fb0/modes)"
 echo "@@ asks=$(mchroot 2>&1 | tail -n 1)"

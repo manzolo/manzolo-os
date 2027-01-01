@@ -33,6 +33,8 @@ starts on BIOS and UEFI (Secure Boot off) and asks for that password.
 from the stick and run `sudo distro-install --repair`. The guide is in the
 list of the programs, "When something is wrong" (`distro-help`).
 
+**New in 0.13.9.** Manzolo System Info 0.3.1 also works with no window: `sudo manzolo-sysinfo --text` shows the same parts in the menus of a terminal. In the rescue ISO it is "What this PC is made of, in text", under Computer, so it is there in the "text only" start too. Updating from 0.13.x: `sudo apt update && sudo apt full-upgrade`.
+
 **New in 0.13.8.** [Manzolo System Info](https://github.com/manzolo/manzolo-sysinfo) 0.2.1, the author's new program, in the list of the programs and in the window of the rescue ISO ("What this PC is made of"): board and firmware, processor, memory slot by slot, video cards with what they are doing, disks with their health, network cards, every device, and the devices without a driver with their hardware ID to look for. It only reads. Manzolo Commander 0.37.4 in place of 0.37.3: a disk with several partitions closes into one row, and a small button unmounts it. Updating from 0.13.x: `sudo apt update && sudo apt full-upgrade` brings it, as the package of the profile recommends it.
 
 **New in 0.13.7.** The packages of today, and Manzolo Commander 0.37.3 in place of 0.35.0: a terminal under the panels (F12); with one panel, the column at the side shows how full each disk is, keeps the partitions of a disk together under its name with a button that powers it off after asking, and has the wastebasket, which the right button empties. Nothing else changed in the system: from 0.13.6 `apt upgrade` brings the same.
