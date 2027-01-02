@@ -1,5 +1,5 @@
 # The author's programs, from the releases on GitHub (his APT repository is
 # of no use here): NAME VERSION. A newer one is put in by changing the number.
 manzolo-notepad 0.25.0
-manzolo-commander 0.37.4
-manzolo-sysinfo 0.3.1
+manzolo-commander 0.39.1
+manzolo-sysinfo 0.4.0
